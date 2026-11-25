@@ -1,6 +1,7 @@
 #pragma once
+#include <cstdint>
 
-enum class Suit
+enum class Suit : std::uint8_t
 {
 	Clubs,
 	Diamonds,
@@ -8,7 +9,7 @@ enum class Suit
 	Spades
 };
 
-enum class Rank
+enum class Rank : std::uint8_t
 {
 	Two = 2,
 	Three,

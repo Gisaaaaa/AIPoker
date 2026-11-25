@@ -10,9 +10,9 @@ void Deck::reset() {
 	nextCardIndex = 0;
 	cards.clear();
 
-	for (int suit = 0; suit < 4; suit++) {
-		for (int rank = 2; rank < 15; rank++) {
-			cards.push_back(Card(static_cast<Suit>(suit), static_cast<Rank>(rank)));
+	for (std::uint8_t suit = 0; suit < 4; suit++) {
+		for (std::uint8_t rank = 2; rank < 15; rank++) {
+			cards.push_back(Card((Suit)suit, (Rank)rank));
 		}
 	}
 }
