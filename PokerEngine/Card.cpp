@@ -1,6 +1,10 @@
 #include "pch.h"
 #include "Card.h"
 
+Card::Card()
+	: suit(Suit::Clubs), rank(Rank::Two) {
+}
+
 Card::Card(Suit suit, Rank rank)
 	: suit(suit), rank(rank) {
 }

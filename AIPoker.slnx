@@ -4,6 +4,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="PokerEngine/PokerEngine.vcxproj" />
+  <Project Path="PokerEngine/PokerEngine.vcxproj" Id="ea18e00d-5953-46d7-9925-3b34f3304ffc" />
   <Project Path="PokerGUI/PokerGUI.csproj" />
 </Solution>

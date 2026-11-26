@@ -34,6 +34,7 @@ private:
 	Suit suit;
 
 public:
+	Card();
 	Card(Suit suit, Rank rank);
 	Suit getSuit() const;
 	Rank getRank() const;

@@ -7,7 +7,7 @@
 
 class HandEvaluator
 {
-public:
+private:
 	static std::array<uint16_t, 4> getSuitMasks(const std::vector<Card>& cards);
 
 	static std::uint16_t getRankMask(const std::array<std::uint16_t, 4>& suitMasks);
@@ -18,6 +18,7 @@ public:
 
 	static int takeHighestRank(std::uint16_t& mask);
 
+public:
 	static HandValue evaluate(const std::vector<Card>& cards);
 };
 
