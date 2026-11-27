@@ -1,30 +1,7 @@
 #pragma once
 #include <cstdint>
-
-enum class Suit : std::uint8_t
-{
-	Clubs,
-	Diamonds,
-	Hearts,
-	Spades
-};
-
-enum class Rank : std::uint8_t
-{
-	Two = 2,
-	Three,
-	Four,
-	Five,
-	Six,
-	Seven,
-	Eight,
-	Nine,
-	Ten,
-	Jack,
-	Queen,
-	King,
-	Ace
-};
+#include "Rank.h"
+#include "Suit.h"
 
 
 class Card

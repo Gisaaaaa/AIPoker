@@ -159,7 +159,9 @@
     <ClInclude Include="HandValue.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="Rank.h" />
     <ClInclude Include="resource.h" />
+    <ClInclude Include="Suit.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Card.cpp" />
