@@ -1,9 +1,8 @@
 #pragma once
 #include "ActionType.h"
 
-class Action
+struct Action
 {
-private:
 	ActionType type;
 	int amount;
 };

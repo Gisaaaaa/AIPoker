@@ -156,6 +156,8 @@
     <ClInclude Include="Card.h" />
     <ClInclude Include="Deck.h" />
     <ClInclude Include="framework.h" />
+    <ClInclude Include="GameStage.h" />
+    <ClInclude Include="GameState.h" />
     <ClInclude Include="HandEvaluator.h" />
     <ClInclude Include="HandRank.h" />
     <ClInclude Include="HandValue.h" />
@@ -169,6 +171,7 @@
     <ClCompile Include="Card.cpp" />
     <ClCompile Include="Deck.cpp" />
     <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="GameState.cpp" />
     <ClCompile Include="HandEvaluator.cpp" />
     <ClCompile Include="HandValue.cpp" />
     <ClCompile Include="pch.cpp">
