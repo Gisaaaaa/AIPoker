@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "PokerGame.h"
 #include <stdexcept>
+#include "HandEvaluator.h"
 
 PokerGame::PokerGame(int startingChips, int smallBlind, int bigBlind)
 	: state(startingChips), deck(), smallBlind(smallBlind), bigBlind(bigBlind)
@@ -146,6 +147,213 @@ bool PokerGame::isActionLegal(const Action& action) const {
 		return false;
 	}
 }
+
+
+void PokerGame::applyAction(const Action& action) {
+	if (!isActionLegal(action)) {
+		throw std::invalid_argument("Illegal action");
+	}
+
+	Player& player = state.players[state.currentPlayerIndex];
+
+	switch (action.type) {
+	
+	case ActionType::Fold:
+		player.fold();
+		break;
+
+	case ActionType::Check:
+		break;
+
+	case ActionType::Call:
+		player.bet(action.amount);
+		break;
+
+	case ActionType::Bet:
+		player.bet(action.amount);
+		state.highestBet = player.getCurrentBet();
+		state.lastFullRaise = (std::max)(bigBlind, action.amount);
+		state.hasActed[1-state.currentPlayerIndex] = false;
+		break;
+
+	case ActionType::Raise: {
+		int previousHighestBet = state.highestBet;
+		player.bet(action.amount);
+		state.highestBet = player.getCurrentBet();
+		int raiseAmount = state.highestBet - previousHighestBet;
+		if (raiseAmount >= state.lastFullRaise) {
+			state.lastFullRaise = raiseAmount;
+		}
+		state.hasActed[1 - state.currentPlayerIndex] = false;
+		break;
+	}
+	default:
+		break;
+	}
+
+
+	state.hasActed[state.currentPlayerIndex] = true;
+
+}
+
+
+bool PokerGame::isBettingRoundFinished() const {
+	const Player& p0 = state.players[0];
+	const Player& p1 = state.players[1];
+
+	int bet0 = p0.getCurrentBet();
+	int bet1 = p1.getCurrentBet();
+
+	bool allIn0 = p0.isAllIn();
+	bool allIn1 = p1.isAllIn();
+
+	if (allIn0 && allIn1)
+		return true;
+
+	if (allIn0)
+		return bet0 <= bet1;
+
+	if (allIn1)
+		return bet1 <= bet0;
+
+	return state.hasActed[0] && state.hasActed[1] && bet0 == bet1;
+}
+
+
+void PokerGame::switchCurrentPlayer() {
+	state.currentPlayerIndex = 1 - state.currentPlayerIndex;
+}
+
+void PokerGame::resetBettingRound() {
+	state.players[0].resetCurrentBet();
+	state.players[1].resetCurrentBet();
+	state.highestBet = 0;
+	state.lastFullRaise = bigBlind;
+	state.hasActed = { false, false };
+	state.currentPlayerIndex = 1 - state.dealerIndex;
+}
+
+void PokerGame::dealCommunityCards(int count) {
+	if (count <= 0) {
+		throw std::out_of_range("Count must be positive");
+	}
+
+	if (5 - state.communityCardCount < count) {
+		throw std::out_of_range("There are too many cards");
+	}
+
+	for (int i = 0; i < count; i++) {
+		state.communityCards[state.communityCardCount] = deck.draw();
+		state.communityCardCount++;
+	}
+}
+
+
+void PokerGame::advanceStage() {
+
+	switch (state.stage) {
+
+	case GameStage::Preflop:
+		dealCommunityCards(3);
+		resetBettingRound();
+		state.stage = GameStage::Flop;
+		break;
+
+	case GameStage::Flop:
+		dealCommunityCards(1);
+		resetBettingRound();
+		state.stage = GameStage::Turn;
+		break;
+
+	case GameStage::Turn:
+		dealCommunityCards(1);
+		resetBettingRound();
+		state.stage = GameStage::River;
+		break;
+
+	case GameStage::River:
+		state.currentPlayerIndex = -1;
+		state.stage = GameStage::Showdown;
+		showdown();
+		break;
+
+	default: 
+		throw std::logic_error("Invalid game stage");
+	}
+}
+
+
+void PokerGame::refundUncalledBet() {
+	int diff = state.players[0].getCurrentBet() - state.players[1].getCurrentBet();
+	if (diff > 0) {
+		state.players[0].refundBet(diff);
+		state.highestBet = state.players[1].getCurrentBet();
+		return;
+	}
+	if (diff < 0) {
+		state.players[1].refundBet(-diff);
+		state.highestBet = state.players[0].getCurrentBet();
+		return;
+	}
+}
+
+
+void PokerGame::runoutBoard() {
+	refundUncalledBet();
+	if (state.communityCardCount < 5) {
+		dealCommunityCards(5 - state.communityCardCount);
+	}
+	state.currentPlayerIndex = -1;
+	state.stage = GameStage::Showdown;
+	showdown();
+}
+
+
+void PokerGame::showdown() {
+
+	if (state.communityCardCount != 5 || state.players[0].getHoleCardCount() != 2 || state.players[1].getHoleCardCount() != 2) {
+		throw std::out_of_range("Wrong number of cards");
+	}
+
+	if (state.players[0].isFolded() || state.players[1].isFolded()) {
+		throw std::logic_error("Player is folded");
+	}
+
+	std::vector<Card> cards(7);
+	for (int i = 0; i < 5; i++) {
+		cards[i] = state.communityCards[i];
+	}
+
+	cards[5] = state.players[0].getHoleCards()[0];
+	cards[6] = state.players[0].getHoleCards()[1];
+	HandValue value0 = HandEvaluator::evaluate(cards);
+
+	cards[5] = state.players[1].getHoleCards()[0];
+	cards[6] = state.players[1].getHoleCards()[1];
+	HandValue value1 = HandEvaluator::evaluate(cards);
+
+	if (value0 > value1) {
+		awardPot(0);
+	}
+	else if (value0 < value1) {
+		awardPot(1);
+	}
+	else {
+		splitPot();
+	}
+
+	finishHand();
+}
+
+
+
+
+
+
+
+
+
+
 
 
 
