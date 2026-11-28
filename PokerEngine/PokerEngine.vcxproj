@@ -163,6 +163,7 @@
     <ClInclude Include="HandValue.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PokerGame.h" />
     <ClInclude Include="Rank.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="Suit.h" />
@@ -181,6 +182,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="Player.cpp" />
+    <ClCompile Include="PokerGame.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PokerEngine.rc" />
