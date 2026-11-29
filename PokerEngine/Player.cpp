@@ -64,6 +64,11 @@ void Player::resetForNewHand() {
 	totalBet = 0;
 }
 
+void Player::clearBets() {
+	currentBet = 0;
+	totalBet = 0;
+}
+
 bool Player::isAllIn() const {
 	return (chips == 0 && totalBet > 0 && !folded);
 }

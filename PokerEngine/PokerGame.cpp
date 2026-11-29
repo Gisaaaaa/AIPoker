@@ -346,7 +346,47 @@ void PokerGame::showdown() {
 }
 
 
+void PokerGame::awardPot(int index) {
+	if (index < 0 || index >= 2) {
+		throw std::out_of_range("Invalid winner index");
+	}
 
+	state.players[index].addChips(state.getPot());
+}
+
+void PokerGame::splitPot() {
+	int pot = state.getPot();
+
+	state.players[0].addChips(pot / 2);
+	state.players[1].addChips(pot / 2);
+
+	if (pot % 2 != 0) {
+		state.players[1 - state.dealerIndex].addChips(1);
+	}
+}
+
+void PokerGame::finishHand() {
+
+	state.currentPlayerIndex = -1;
+	state.highestBet = 0;
+	state.lastFullRaise = 0;
+	state.hasActed = { false, false };
+	state.players[0].clearBets();
+	state.players[1].clearBets();
+	state.stage = GameStage::HandFinished;
+}
+
+bool PokerGame::isHandFinished() const {
+	return state.stage == GameStage::HandFinished;
+}
+
+bool PokerGame::isGameOver() const {
+	if (state.stage != GameStage::HandFinished && state.stage != GameStage::WaitingForHand) {
+		return false;
+	}
+
+	return state.players[0].getChips() == 0 || state.players[1].getChips() == 0;
+}
 
 
 

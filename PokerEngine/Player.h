@@ -23,6 +23,7 @@ public:
 	void fold();
 	void resetCurrentBet();
 	void resetForNewHand();
+	void clearBets();
 	bool isAllIn() const;
 
 
