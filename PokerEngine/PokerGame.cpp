@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include "HandEvaluator.h"
 
+
 PokerGame::PokerGame(int startingChips, int smallBlind, int bigBlind)
 	: state(startingChips), deck(), smallBlind(smallBlind), bigBlind(bigBlind)
 {
@@ -10,8 +11,8 @@ PokerGame::PokerGame(int startingChips, int smallBlind, int bigBlind)
 		throw std::invalid_argument("Blind amounts must be positive");
 	}
 
-	if (startingChips <= 0) {
-		throw std::invalid_argument("Starting chips must be positive");
+	if (startingChips <= 0 || startingChips <= (std::numeric_limits<int>::max)() / 2) {
+		throw std::invalid_argument("invalid starting chips count");
 	}
 
 	if (bigBlind <= smallBlind) {
@@ -80,8 +81,22 @@ void PokerGame::startHand() {
 	
 	dealHoleCards();
 	postBlinds();
-	state.currentPlayerIndex = state.dealerIndex;
 
+	if (state.players[0].isAllIn() || state.players[1].isAllIn()) {
+		if (isBettingRoundFinished()) {
+			runoutBoard();
+		}
+		else {
+			if (state.players[0].isAllIn()) {
+				state.currentPlayerIndex = 1;
+			}
+			else
+				state.currentPlayerIndex = 0;
+		}
+		return;
+	}
+
+	state.currentPlayerIndex = state.dealerIndex;
 }
 
 
@@ -191,9 +206,27 @@ void PokerGame::applyAction(const Action& action) {
 		break;
 	}
 
-
 	state.hasActed[state.currentPlayerIndex] = true;
 
+	if (player.isFolded()) {
+		refundUncalledBet();
+		awardPot(1 - state.currentPlayerIndex);
+		finishHand();
+		return;
+	}
+
+	if (isBettingRoundFinished()) {
+		if (player.isAllIn() || state.players[1 - state.currentPlayerIndex].isAllIn()) {
+			runoutBoard();
+		}
+		else {
+			advanceStage();
+		}
+
+		return;
+	}
+
+	switchCurrentPlayer();
 }
 
 
@@ -387,14 +420,6 @@ bool PokerGame::isGameOver() const {
 
 	return state.players[0].getChips() == 0 || state.players[1].getChips() == 0;
 }
-
-
-
-
-
-
-
-
 
 
 
