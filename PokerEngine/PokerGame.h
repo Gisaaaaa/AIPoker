@@ -1,0 +1,45 @@
+#pragma once
+#include "GameState.h"
+#include "Deck.h"
+#include "Action.h"
+
+
+class PokerGame
+{
+private:
+	GameState state;
+	Deck deck;
+	int smallBlind;
+	int bigBlind;
+
+
+	void dealHoleCards();
+	void dealCommunityCards(int count);
+	void postBlinds();
+	void switchCurrentPlayer();
+	bool isBettingRoundFinished() const;
+	void advanceStage();
+	void resetBettingRound();
+	void refundUncalledBet();
+	void runoutBoard();
+	void showdown();
+	void awardPot(int winnerIndex);
+	void splitPot();
+	void finishHand();
+
+
+public:
+	PokerGame(int startingChips, int smallBlind, int bigBlind);
+
+	void startHand();
+	void applyAction(const Action& action);
+
+	bool isActionLegal(const Action& action) const;
+	bool isHandFinished() const;
+	bool isGameOver() const;
+
+	const GameState& getState() const;
+	int getSmallBlind() const;
+	int getBigBlind() const;
+};
+
