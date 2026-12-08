@@ -2,6 +2,8 @@
 #include "GameState.h"
 #include "Deck.h"
 #include "Action.h"
+#include "LegalActions.h"
+#include "PlayerObservation.h"
 
 
 class PokerGame
@@ -37,6 +39,9 @@ public:
 	bool isActionLegal(const Action& action) const;
 	bool isHandFinished() const;
 	bool isGameOver() const;
+
+	PlayerObservation getPlayerObservation(int playerIndex) const;
+	LegalActions getLegalActions() const;
 
 	const GameState& getState() const;
 	int getSmallBlind() const;

@@ -423,6 +423,99 @@ bool PokerGame::isGameOver() const {
 
 
 
+PlayerObservation PokerGame::getPlayerObservation(int playerIndex) const {
+	if (playerIndex < 0 || playerIndex > 1) {
+		throw std::out_of_range("Invalid player index");
+	}
+
+	const Player& player = state.players[playerIndex];
+	const Player& opponent = state.players[1 - playerIndex];
+
+	PlayerObservation observation{};
+	observation.playerIndex = playerIndex;
+	observation.holeCards = player.getHoleCards();
+	for (int i = 0; i < state.communityCardCount; i++) {
+		observation.communityCards[i] = state.communityCards[i];
+	}
+	observation.communityCardCount = state.communityCardCount;
+	observation.stage = state.stage;
+	observation.dealerIndex = state.dealerIndex;
+	observation.chips = player.getChips();
+	observation.opponentChips = opponent.getChips();
+	observation.currentBet = player.getCurrentBet();
+	observation.opponentCurrentBet = opponent.getCurrentBet();
+	observation.totalBet = player.getTotalBet();
+	observation.opponentTotalBet = opponent.getTotalBet();
+	observation.pot = state.getPot();
+	observation.highestBet = state.highestBet;
+	observation.lastFullRaise = state.lastFullRaise;
+	observation.smallBlind = smallBlind;
+	observation.bigBlind = bigBlind;
+
+	return observation;
+}
+
+
+
+LegalActions PokerGame::getLegalActions() const {
+	LegalActions actions{};
+
+	if (state.stage == GameStage::HandFinished
+		|| state.stage == GameStage::WaitingForHand
+		|| state.stage == GameStage::Showdown
+		|| state.currentPlayerIndex < 0
+		|| state.currentPlayerIndex >= 2) {
+		return actions;
+	}
+
+	const Player& player = state.players[state.currentPlayerIndex];
+
+	int chips = player.getChips();
+	int toCall = state.highestBet - player.getCurrentBet();
+
+	if (player.isFolded() || chips <= 0) {
+		return actions;
+	}
+
+	// Fold
+	actions.canFold = isActionLegal({ ActionType::Fold, 0 });
+
+	// Check
+	actions.canCheck = isActionLegal({ ActionType::Check, 0 });
+
+	// Call
+	int callAmount = state.getAmountToCall(state.currentPlayerIndex);
+
+	if (isActionLegal({ ActionType::Call, callAmount })) {
+		actions.canCall = true;
+		actions.callAmount = callAmount;
+	}
+
+	// Bet
+	int minBet = (std::min)(bigBlind, chips);
+
+	if (isActionLegal({ ActionType::Bet, minBet })) {
+		actions.canBet = true;
+		actions.minBet = minBet;
+		actions.maxBet = chips;
+	}
+
+	// Raise
+	int minRaise = static_cast<int>((std::min)(
+		static_cast<long long>(chips),
+		static_cast<long long>(toCall) + state.lastFullRaise
+		));
+
+	if (isActionLegal({ ActionType::Raise, minRaise })) {
+		actions.canRaise = true;
+		actions.minRaise = minRaise;
+		actions.maxRaise = chips;
+	}
+
+	return actions;
+}
+
+
 
 const GameState& PokerGame::getState() const{
 	return state;
