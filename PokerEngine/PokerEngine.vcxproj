@@ -167,6 +167,7 @@
     <ClInclude Include="PlayerObservation.h" />
     <ClInclude Include="PokerAI.h" />
     <ClInclude Include="PokerGame.h" />
+    <ClInclude Include="RandomAI.h" />
     <ClInclude Include="Rank.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="Suit.h" />
@@ -186,6 +187,7 @@
     </ClCompile>
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PokerGame.cpp" />
+    <ClCompile Include="RandomAI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PokerEngine.rc" />
