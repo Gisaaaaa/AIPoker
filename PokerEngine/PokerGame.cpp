@@ -11,7 +11,7 @@ PokerGame::PokerGame(int startingChips, int smallBlind, int bigBlind)
 		throw std::invalid_argument("Blind amounts must be positive");
 	}
 
-	if (startingChips <= 0 || startingChips <= (std::numeric_limits<int>::max)() / 2) {
+	if (startingChips <= 0 || startingChips > (std::numeric_limits<int>::max)() / 2) {
 		throw std::invalid_argument("invalid starting chips count");
 	}
 
