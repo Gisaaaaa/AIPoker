@@ -165,6 +165,7 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerObservation.h" />
+    <ClInclude Include="PokerAI.h" />
     <ClInclude Include="PokerGame.h" />
     <ClInclude Include="Rank.h" />
     <ClInclude Include="resource.h" />
