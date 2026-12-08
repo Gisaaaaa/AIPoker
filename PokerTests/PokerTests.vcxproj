@@ -141,12 +141,17 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="ConectionTest.cpp" />
     <ClCompile Include="PokerTests.cpp" />
+    <ClCompile Include="RandomAITest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\PokerEngine\PokerEngine.vcxproj">
       <Project>{ea18e00d-5953-46d7-9925-3b34f3304ffc}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Tests.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

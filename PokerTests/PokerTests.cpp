@@ -1,15 +1,35 @@
 #include <iostream>
-#include "PokerGame.h"
-#include "RandomAI.h"
+#include "Tests.h"
 
 int main() {
-    PokerGame game(1000, 10, 20);
-    RandomAI ai;
+    int choice;
 
-    game.startHand();
+    while (true) {
+        std::cout << "\n===== POKER TESTS =====\n";
+        std::cout << "1. Connection test\n";
+        std::cout << "2. Random AI test\n";
+        std::cout << "0. Exit\n";
+        std::cout << "Select test: ";
 
-    std::cout << "Pot: " << game.getState().getPot() << '\n';
-    std::cout << "PokerEngine works!" << '\n';
+        if (!(std::cin >> choice)) {
+            return 1;
+        }
 
-    return 0;
+        switch (choice) {
+        case 1:
+            connectionTest();
+            break;
+
+        case 2:
+            randomAITest();
+            break;
+
+        case 0:
+            return 0;
+
+        default:
+            std::cout << "Invalid choice\n";
+            break;
+        }
+    }
 }
