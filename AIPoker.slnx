@@ -4,7 +4,10 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
+  <Project Path="PokerAPI/PokerAPI.vcxproj" Id="825c4c07-713d-4fe4-a27b-cf7c363cd14d" />
   <Project Path="PokerEngine/PokerEngine.vcxproj" Id="ea18e00d-5953-46d7-9925-3b34f3304ffc" />
-  <Project Path="PokerGUI/PokerGUI.csproj" />
+  <Project Path="PokerGUI/PokerGUI.csproj">
+    <BuildDependency Project="PokerAPI/PokerAPI.vcxproj" />
+  </Project>
   <Project Path="PokerTests/PokerTests.vcxproj" Id="4f8f4cca-4451-4ec5-af92-55dbb4f44a4d" />
 </Solution>

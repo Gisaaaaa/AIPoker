@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using PokerGUI.Interop;
 
 namespace PokerGUI
 {
@@ -19,6 +20,10 @@ namespace PokerGUI
         public MainWindow()
         {
             InitializeComponent();
+
+            int pot = NativeMethods.TestConnection();
+
+            MessageBox.Show($"Pot: {pot}");
         }
     }
 }
