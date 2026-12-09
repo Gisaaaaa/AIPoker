@@ -4,6 +4,7 @@
 #include "Action.h"
 #include "LegalActions.h"
 #include "PlayerObservation.h"
+#include "HandResult.h"
 
 
 class PokerGame
@@ -28,6 +29,7 @@ private:
 	void awardPot(int winnerIndex);
 	void splitPot();
 	void finishHand();
+	HandResult lastHandResult{};
 
 
 public:
@@ -42,6 +44,8 @@ public:
 
 	PlayerObservation getPlayerObservation(int playerIndex) const;
 	LegalActions getLegalActions() const;
+
+	const HandResult& getLastHandResult() const;
 
 	const GameState& getState() const;
 	int getSmallBlind() const;

@@ -161,6 +161,7 @@
     <ClInclude Include="GameState.h" />
     <ClInclude Include="HandEvaluator.h" />
     <ClInclude Include="HandRank.h" />
+    <ClInclude Include="HandResult.h" />
     <ClInclude Include="HandValue.h" />
     <ClInclude Include="LegalActions.h" />
     <ClInclude Include="PCG32.h" />

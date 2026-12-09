@@ -71,6 +71,8 @@ void PokerGame::startHand() {
 		);
 	}
 
+	lastHandResult = HandResult{};
+
 	if (state.stage == GameStage::HandFinished) {
 		state.dealerIndex = 1 - state.dealerIndex;
 	}
@@ -182,6 +184,7 @@ void PokerGame::applyAction(const Action& action) {
 
 	case ActionType::Fold:
 		player.fold();
+		lastHandResult.endedByFold = true;
 		break;
 
 	case ActionType::Check:
@@ -374,6 +377,8 @@ void PokerGame::showdown() {
 		splitPot();
 	}
 
+	lastHandResult.handValues = values;
+
 	finishHand();
 }
 
@@ -383,17 +388,31 @@ void PokerGame::awardPot(int index) {
 		throw std::out_of_range("Invalid winner index");
 	}
 
-	state.players[index].addChips(state.getPot());
+	const int pot = state.getPot();
+
+	state.players[index].addChips(pot);
+	lastHandResult.winnerIndex = index;
+	lastHandResult.pot = pot;
+	lastHandResult.payouts[index] = pot;
+	lastHandResult.payouts[1 - index] = 0;
 }
 
 void PokerGame::splitPot() {
 	int pot = state.getPot();
 
+	lastHandResult.isSplitPot = true;
+	lastHandResult.pot = pot;
+	lastHandResult.winnerIndex = -1;
+
 	state.players[0].addChips(pot / 2);
 	state.players[1].addChips(pot / 2);
 
+	lastHandResult.payouts[0] = pot / 2;
+	lastHandResult.payouts[1] = pot / 2;
+
 	if (pot % 2 != 0) {
 		state.players[1 - state.dealerIndex].addChips(1);
+		lastHandResult.payouts[1 - state.dealerIndex] += 1;
 	}
 }
 
@@ -406,6 +425,7 @@ void PokerGame::finishHand() {
 	state.players[0].clearBets();
 	state.players[1].clearBets();
 	state.stage = GameStage::HandFinished;
+	lastHandResult.valid = true;
 }
 
 bool PokerGame::isHandFinished() const {
@@ -520,6 +540,10 @@ LegalActions PokerGame::getLegalActions() const {
 	return actions;
 }
 
+
+const HandResult& PokerGame::getLastHandResult() const {
+	return lastHandResult;
+}
 
 
 const GameState& PokerGame::getState() const{
