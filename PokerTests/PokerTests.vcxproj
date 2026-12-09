@@ -141,9 +141,15 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AllInTest.cpp" />
     <ClCompile Include="ConectionTest.cpp" />
+    <ClCompile Include="GameFlowTest.cpp" />
+    <ClCompile Include="HandEvaluatorTest.cpp" />
+    <ClCompile Include="LegalActionsTest.cpp" />
+    <ClCompile Include="PerformanceTest.cpp" />
     <ClCompile Include="PokerTests.cpp" />
     <ClCompile Include="RandomAITest.cpp" />
+    <ClCompile Include="StressTest.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\PokerEngine\PokerEngine.vcxproj">

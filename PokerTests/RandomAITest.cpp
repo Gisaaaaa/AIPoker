@@ -20,8 +20,7 @@ void randomAITest() {
 
             int playerIndex = game.getState().currentPlayerIndex;
 
-            PlayerObservation observation =
-                game.getPlayerObservation(playerIndex);
+            PlayerObservation observation = game.getPlayerObservation(playerIndex);
 
             LegalActions legalActions = game.getLegalActions();
 
@@ -35,11 +34,9 @@ void randomAITest() {
 
         std::cout << "Hand " << handCount << '\n';
 
-        std::cout << "Player 0: "
-            << game.getState().players[0].getChips() << '\n';
+        std::cout << "Player 0: " << game.getState().players[0].getChips() << '\n';
 
-        std::cout << "Player 1: "
-            << game.getState().players[1].getChips() << '\n';
+        std::cout << "Player 1: " << game.getState().players[1].getChips() << '\n';
 
         std::cout << "--------------------\n";
     }
