@@ -54,45 +54,52 @@ void PokerGame::postBlinds() {
 
 
 void PokerGame::startHand() {
-	if(!(state.stage == GameStage::WaitingForHand || state.stage == GameStage::HandFinished))
-	{
-		throw std::invalid_argument("Cannot start a new hand in the current stage");
-	}
-	if(state.players[0].getChips() <= 0 || state.players[1].getChips() <= 0)
-	{
-		throw std::invalid_argument("Both players must have chips to start a new hand");
+
+	if (state.stage != GameStage::WaitingForHand &&
+		state.stage != GameStage::HandFinished) {
+		throw std::invalid_argument(
+			"Cannot start a new hand in the current stage"
+		);
 	}
 
-	if(state.stage == GameStage::HandFinished)
+	Player& p0 = state.players[0];
+	Player& p1 = state.players[1];
+
+	if (p0.getChips() <= 0 || p1.getChips() <= 0) {
+		throw std::invalid_argument(
+			"Both players must have chips to start a new hand"
+		);
+	}
+
+	if (state.stage == GameStage::HandFinished) {
 		state.dealerIndex = 1 - state.dealerIndex;
+	}
 
-	state.players[0].resetForNewHand();
-	state.players[1].resetForNewHand();
+	p0.resetForNewHand();
+	p1.resetForNewHand();
 
 	state.communityCardCount = 0;
-	state.highestBet = 0;
-	state.lastFullRaise = 0;
 	state.hasActed = { false, false };
 	state.currentPlayerIndex = -1;
 	state.stage = GameStage::Preflop;
 
-	deck.reset();
-	deck.shuffle();
-	
+	deck.resetAndShuffle();
+
 	dealHoleCards();
 	postBlinds();
 
-	if (state.players[0].isAllIn() || state.players[1].isAllIn()) {
+	const bool allIn0 = p0.getChips() == 0;
+	const bool allIn1 = p1.getChips() == 0;
+
+	if (allIn0 || allIn1) {
+
 		if (isBettingRoundFinished()) {
 			runoutBoard();
 		}
 		else {
-			if (state.players[0].isAllIn()) {
-				state.currentPlayerIndex = 1;
-			}
-			else
-				state.currentPlayerIndex = 0;
+			state.currentPlayerIndex = allIn0 ? 1 : 0;
 		}
+
 		return;
 	}
 
@@ -172,7 +179,7 @@ void PokerGame::applyAction(const Action& action) {
 	Player& player = state.players[state.currentPlayerIndex];
 
 	switch (action.type) {
-	
+
 	case ActionType::Fold:
 		player.fold();
 		break;
@@ -188,7 +195,7 @@ void PokerGame::applyAction(const Action& action) {
 		player.bet(action.amount);
 		state.highestBet = player.getCurrentBet();
 		state.lastFullRaise = (std::max)(bigBlind, action.amount);
-		state.hasActed[1-state.currentPlayerIndex] = false;
+		state.hasActed[1 - state.currentPlayerIndex] = false;
 		break;
 
 	case ActionType::Raise: {
@@ -234,22 +241,16 @@ bool PokerGame::isBettingRoundFinished() const {
 	const Player& p0 = state.players[0];
 	const Player& p1 = state.players[1];
 
-	int bet0 = p0.getCurrentBet();
-	int bet1 = p1.getCurrentBet();
+	const int bet0 = p0.getCurrentBet();
+	const int bet1 = p1.getCurrentBet();
 
-	bool allIn0 = p0.isAllIn();
-	bool allIn1 = p1.isAllIn();
+	if (bet0 < bet1)
+		return p0.isAllIn();
 
-	if (allIn0 && allIn1)
-		return true;
+	if (bet1 < bet0)
+		return p1.isAllIn();
 
-	if (allIn0)
-		return bet0 <= bet1;
-
-	if (allIn1)
-		return bet1 <= bet0;
-
-	return state.hasActed[0] && state.hasActed[1] && bet0 == bet1;
+	return ((state.hasActed[0] && state.hasActed[1])|| p0.isAllIn() || p1.isAllIn());
 }
 
 
@@ -344,31 +345,29 @@ void PokerGame::runoutBoard() {
 
 void PokerGame::showdown() {
 
-	if (state.communityCardCount != 5 || state.players[0].getHoleCardCount() != 2 || state.players[1].getHoleCardCount() != 2) {
+	if (state.communityCardCount != 5 ||
+		state.players[0].getHoleCardCount() != 2 ||
+		state.players[1].getHoleCardCount() != 2) {
+
 		throw std::out_of_range("Wrong number of cards");
 	}
 
-	if (state.players[0].isFolded() || state.players[1].isFolded()) {
+	if (state.players[0].isFolded() ||
+		state.players[1].isFolded()) {
+
 		throw std::logic_error("Player is folded");
 	}
 
-	std::vector<Card> cards(7);
-	for (int i = 0; i < 5; i++) {
-		cards[i] = state.communityCards[i];
-	}
+	const auto values = HandEvaluator::evaluateHeadsUp(
+		state.communityCards,
+		state.players[0].getHoleCards(),
+		state.players[1].getHoleCards()
+	);
 
-	cards[5] = state.players[0].getHoleCards()[0];
-	cards[6] = state.players[0].getHoleCards()[1];
-	HandValue value0 = HandEvaluator::evaluate(cards);
-
-	cards[5] = state.players[1].getHoleCards()[0];
-	cards[6] = state.players[1].getHoleCards()[1];
-	HandValue value1 = HandEvaluator::evaluate(cards);
-
-	if (value0 > value1) {
+	if (values[0] > values[1]) {
 		awardPot(0);
 	}
-	else if (value0 < value1) {
+	else if (values[0] < values[1]) {
 		awardPot(1);
 	}
 	else {
@@ -458,58 +457,64 @@ PlayerObservation PokerGame::getPlayerObservation(int playerIndex) const {
 
 
 LegalActions PokerGame::getLegalActions() const {
+
 	LegalActions actions{};
 
-	if (state.stage == GameStage::HandFinished
-		|| state.stage == GameStage::WaitingForHand
-		|| state.stage == GameStage::Showdown
-		|| state.currentPlayerIndex < 0
-		|| state.currentPlayerIndex >= 2) {
+	if (state.stage == GameStage::WaitingForHand ||
+		state.stage == GameStage::HandFinished ||
+		state.stage == GameStage::Showdown) {
 		return actions;
 	}
 
-	const Player& player = state.players[state.currentPlayerIndex];
+	int playerIndex = state.currentPlayerIndex;
+
+	if (playerIndex < 0 || playerIndex >= 2) {
+		return actions;
+	}
+
+	const Player& player = state.players[playerIndex];
+	const Player& opponent = state.players[1 - playerIndex];
 
 	int chips = player.getChips();
-	int toCall = state.highestBet - player.getCurrentBet();
 
 	if (player.isFolded() || chips <= 0) {
 		return actions;
 	}
 
+	int toCall = state.getAmountToCall(playerIndex);
+	bool opponentAllIn = opponent.isAllIn();
+
+	if (opponentAllIn && toCall == 0) {
+		return actions;
+	}
+
 	// Fold
-	actions.canFold = isActionLegal({ ActionType::Fold, 0 });
+	actions.canFold = true;
 
 	// Check
-	actions.canCheck = isActionLegal({ ActionType::Check, 0 });
+	actions.canCheck = (toCall == 0);
 
 	// Call
-	int callAmount = state.getAmountToCall(state.currentPlayerIndex);
-
-	if (isActionLegal({ ActionType::Call, callAmount })) {
+	if (toCall > 0) {
 		actions.canCall = true;
-		actions.callAmount = callAmount;
+		actions.callAmount = toCall;
 	}
 
-	// Bet
-	int minBet = (std::min)(bigBlind, chips);
+	// Bet and Raise
+	if (!opponentAllIn) {
 
-	if (isActionLegal({ ActionType::Bet, minBet })) {
-		actions.canBet = true;
-		actions.minBet = minBet;
-		actions.maxBet = chips;
-	}
+		if (state.highestBet == 0) {
+			actions.canBet = true;
 
-	// Raise
-	int minRaise = static_cast<int>((std::min)(
-		static_cast<long long>(chips),
-		static_cast<long long>(toCall) + state.lastFullRaise
-		));
+			actions.minBet = (std::min)(bigBlind, chips);
+			actions.maxBet = chips;
+		}
+		else if (chips > toCall) {
+			actions.canRaise = true;
 
-	if (isActionLegal({ ActionType::Raise, minRaise })) {
-		actions.canRaise = true;
-		actions.minRaise = minRaise;
-		actions.maxRaise = chips;
+			actions.minRaise = toCall + (std::min)(state.lastFullRaise, chips - toCall);
+			actions.maxRaise = chips;
+		}
 	}
 
 	return actions;

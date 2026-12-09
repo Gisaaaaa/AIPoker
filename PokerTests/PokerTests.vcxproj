@@ -131,10 +131,12 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>$(SolutionDir)PokerEngine;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <LinkTimeCodeGeneration>UseFastLinkTimeCodeGeneration</LinkTimeCodeGeneration>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -145,6 +147,7 @@
     <ClCompile Include="ConectionTest.cpp" />
     <ClCompile Include="GameFlowTest.cpp" />
     <ClCompile Include="HandEvaluatorTest.cpp" />
+    <ClCompile Include="HeadsUpEvaluator.cpp" />
     <ClCompile Include="LegalActionsTest.cpp" />
     <ClCompile Include="PerformanceTest.cpp" />
     <ClCompile Include="PokerTests.cpp" />

@@ -7,7 +7,7 @@
 
 void performanceTest() {
 
-    constexpr std::uint64_t targetHands = 1000000;
+    constexpr std::uint64_t targetHands = 300 * 1000000;
 
     std::uint64_t handCount = 0;
     std::uint64_t actionCount = 0;

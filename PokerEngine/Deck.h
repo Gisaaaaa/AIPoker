@@ -1,19 +1,21 @@
 #pragma once
 #include "Card.h"
-#include <vector>
-#include <random>
+#include <array>
+#include "PCG32.h"
 
 class Deck
 {
 private:
-	std::vector<Card> cards;
+	std::array<Card, 52> cards;
 	std::size_t nextCardIndex;
-	std::mt19937 rng;
+	static thread_local PCG32 rng;
+	bool shuffled;
 
 public:
 	Deck();
 	void reset();
 	void shuffle();
+	void resetAndShuffle();
 	Card draw();
 	std::size_t remainingCards() const;
 	bool isEmpty() const;

@@ -1,11 +1,11 @@
 #include "pch.h"
 #include "RandomAI.h"
 
-RandomAI::RandomAI() : rng(std::random_device{}()) {}
+RandomAI::RandomAI() = default;
 
 Action RandomAI::getAction(const PlayerObservation& observation, const LegalActions& legalActions) {
 	std::array<ActionType, 5> actions;
-	std::size_t legalActionCount = 0;
+	int legalActionCount = 0;
 	int amount = 0;
 
 	if(legalActions.canFold) {
@@ -28,7 +28,7 @@ Action RandomAI::getAction(const PlayerObservation& observation, const LegalActi
 		throw std::logic_error("No legal actions available");
 	}
 
-	std::uniform_int_distribution<std::size_t> dist(0, legalActionCount - 1);
+	std::uniform_int_distribution<int> dist(0, legalActionCount - 1);
 	ActionType chosenAction = actions[dist(rng)];
 
 	switch (chosenAction)

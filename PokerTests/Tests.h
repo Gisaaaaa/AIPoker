@@ -8,3 +8,4 @@ void allInTest();
 void handEvaluatorTest();
 void gameFlowTest();
 void performanceTest();
+void headsUpEvaluatorTest();

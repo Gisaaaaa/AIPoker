@@ -1,11 +1,11 @@
 #pragma once
 #include "PokerAI.h"
-#include <random>
+#include "PCG32.h"
 
 class RandomAI : public PokerAI
 {
 private:
-	std::mt19937 rng;
+	PCG32 rng;
 
 public:
 	RandomAI();

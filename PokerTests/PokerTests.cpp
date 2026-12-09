@@ -18,6 +18,7 @@ int main() {
         std::cout << "7. Game flow test\n";
         std::cout << "8. Performance test\n";
         std::cout << "9. Run all functional tests\n";
+        std::cout << "10. Heads-up evaluator test\n";
         std::cout << "0. Exit\n";
         std::cout << "Select test: ";
 
@@ -70,7 +71,9 @@ int main() {
 				performanceTest();
                 stressTest();
                 break;
-
+            case 10:
+                headsUpEvaluatorTest();
+                break;
             case 0:
                 return 0;
 
