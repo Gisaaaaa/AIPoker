@@ -149,6 +149,7 @@
     <ClCompile Include="HandEvaluatorTest.cpp" />
     <ClCompile Include="HeadsUpEvaluator.cpp" />
     <ClCompile Include="LegalActionsTest.cpp" />
+    <ClCompile Include="ParallerPerformanceTest.cpp" />
     <ClCompile Include="PerformanceTest.cpp" />
     <ClCompile Include="PokerTests.cpp" />
     <ClCompile Include="RandomAITest.cpp" />
