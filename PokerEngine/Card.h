@@ -7,8 +7,8 @@
 class Card
 {
 private:
-	Rank rank;
 	Suit suit;
+	Rank rank;
 
 public:
 	Card();

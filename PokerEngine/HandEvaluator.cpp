@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "HandEvaluator.h"
 #include <bit>
+#include <stdexcept>
 
 
 std::array<std::uint16_t, 4> HandEvaluator::getSuitMasks(std::span<const Card> cards) {
@@ -154,6 +155,10 @@ HandValue HandEvaluator::evaluateMasks(const std::array<std::uint16_t, 4>& suitM
 
 
 HandValue HandEvaluator::evaluate(std::span<const Card> cards) {
+    if (cards.size() < 5 || cards.size() > 7) {
+        throw std::invalid_argument("Invalid number of cards");
+    }
+
     return evaluateMasks(getSuitMasks(cards));
 }
 

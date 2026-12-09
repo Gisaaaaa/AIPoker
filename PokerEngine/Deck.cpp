@@ -43,7 +43,7 @@ Card Deck::draw() {
 		throw std::runtime_error("Cannot draw from an empty deck");
 	}
 
-	if (shuffled && nextCardIndex + 1 < 51) {
+	if (shuffled && nextCardIndex + 1 < 52) {
 
 		std::uniform_int_distribution<int> dist(static_cast<int>(nextCardIndex), 51);
 
