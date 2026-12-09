@@ -40,13 +40,13 @@
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
-    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <ConfigurationType>StaticLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
@@ -140,6 +140,7 @@
       <LanguageStandard>stdcpp20</LanguageStandard>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -161,9 +162,14 @@
     <ClInclude Include="HandEvaluator.h" />
     <ClInclude Include="HandRank.h" />
     <ClInclude Include="HandValue.h" />
+    <ClInclude Include="LegalActions.h" />
+    <ClInclude Include="PCG32.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
+    <ClInclude Include="PlayerObservation.h" />
+    <ClInclude Include="PokerAI.h" />
     <ClInclude Include="PokerGame.h" />
+    <ClInclude Include="RandomAI.h" />
     <ClInclude Include="Rank.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="Suit.h" />
@@ -171,7 +177,6 @@
   <ItemGroup>
     <ClCompile Include="Card.cpp" />
     <ClCompile Include="Deck.cpp" />
-    <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="GameState.cpp" />
     <ClCompile Include="HandEvaluator.cpp" />
     <ClCompile Include="HandValue.cpp" />
@@ -183,6 +188,7 @@
     </ClCompile>
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PokerGame.cpp" />
+    <ClCompile Include="RandomAI.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PokerEngine.rc" />

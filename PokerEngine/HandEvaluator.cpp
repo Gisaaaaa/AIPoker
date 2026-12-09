@@ -1,14 +1,13 @@
 #include "pch.h"
 #include "HandEvaluator.h"
 #include <bit>
+#include <stdexcept>
 
 
-std::array<uint16_t, 4> HandEvaluator::getSuitMasks(const std::vector<Card>& cards) {
-	std::array<uint16_t, 4> suitMasks{};
-	for (const Card& card : cards) {
-		suitMasks[static_cast<int>(card.getSuit())] |= (1 << static_cast<int>(card.getRank()));
-	}
-	return suitMasks;
+std::array<std::uint16_t, 4> HandEvaluator::getSuitMasks(std::span<const Card> cards) {
+    std::array<std::uint16_t, 4> suitMasks{};
+    addCards(suitMasks, cards);
+    return suitMasks;
 }
 
 
@@ -47,10 +46,17 @@ int HandEvaluator::takeHighestRank(std::uint16_t& mask) {
 }
 
 
+void HandEvaluator::addCards(std::array<std::uint16_t, 4>& suitMasks, std::span<const Card> cards) {
+    for (const Card& card : cards) {
+        suitMasks[static_cast<int>(card.getSuit())] |= (1u << static_cast<int>(card.getRank()));
+    }
+}
 
-HandValue HandEvaluator::evaluate(const std::vector<Card>& cards) {
 
-    std::array<std::uint16_t, 4> suitMasks = getSuitMasks(cards);
+
+
+HandValue HandEvaluator::evaluateMasks(const std::array<std::uint16_t, 4>& suitMasks) {
+
     std::uint16_t rankMask = getRankMask(suitMasks);
     std::uint16_t flushMask = getFlushMask(suitMasks);
 
@@ -145,4 +151,24 @@ HandValue HandEvaluator::evaluate(const std::vector<Card>& cards) {
     // High Card
 
     return HandValue{HandRank::HighCard,{takeHighestRank(rankMask),takeHighestRank(rankMask),takeHighestRank(rankMask),takeHighestRank(rankMask),takeHighestRank(rankMask)}};
+}
+
+
+HandValue HandEvaluator::evaluate(std::span<const Card> cards) {
+    if (cards.size() < 5 || cards.size() > 7) {
+        throw std::invalid_argument("Invalid number of cards");
+    }
+
+    return evaluateMasks(getSuitMasks(cards));
+}
+
+
+std::array<HandValue, 2> HandEvaluator::evaluateHeadsUp(const std::array<Card, 5>& board, const std::array<Card, 2>& holeCards0, const std::array<Card, 2>& holeCards1) {
+    auto masks0 = getSuitMasks(board);
+    auto masks1 = masks0;
+
+    addCards(masks0, holeCards0);
+    addCards(masks1, holeCards1);
+
+    return {evaluateMasks(masks0), evaluateMasks(masks1)};
 }

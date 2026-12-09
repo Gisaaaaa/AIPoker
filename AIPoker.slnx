@@ -6,4 +6,5 @@
   </Configurations>
   <Project Path="PokerEngine/PokerEngine.vcxproj" Id="ea18e00d-5953-46d7-9925-3b34f3304ffc" />
   <Project Path="PokerGUI/PokerGUI.csproj" />
+  <Project Path="PokerTests/PokerTests.vcxproj" Id="4f8f4cca-4451-4ec5-af92-55dbb4f44a4d" />
 </Solution>
