@@ -4,9 +4,10 @@
 #include "RandomAI.h"
 #include <memory>
 #include <utility>
+#include "DTOConverter.h"
 
 
-//int - 0 for success, -1 for null handle, -2 for exception, -3 for invalid action type
+//int - 0 for success, -1 for null handle, -2 for exception, -3 for invalid action type, -4 for null result pointer
 //bool - 1 for true, 0 for false, -1 for null handle, -2 for exception
 
 void* Poker_Create(int startingChips, int smallBlind,
@@ -129,4 +130,56 @@ int Poker_IsGameOver(void* handle) {
     catch (...) {
         return -2;
     }
+}
+
+
+int Poker_GetState(void* handle, GameStateDTO* result) {
+	if (handle == nullptr)
+		return -1;
+    if (result == nullptr)
+        return -4;
+	try {
+		PokerSession* session = static_cast<PokerSession*>(handle);
+		*result = DTOConverter::convertGameState(*session);
+		return 0;
+	}
+	catch (...) {
+		return -2;
+	}
+}
+
+
+int Poker_GetLegalActions(void* handle, LegalActionsDTO* result) {
+	if (handle == nullptr)
+		return -1;
+	if (result == nullptr)
+		return -4;
+	try {
+		PokerSession* session = static_cast<PokerSession*>(handle);
+        if (!session->isHumanTurn()) {
+            *result = LegalActionsDTO{};
+            return 0;
+        }
+		*result = DTOConverter::convertLegalActions(session->getGame().getLegalActions());
+		return 0;
+	}
+	catch (...) {
+		return -2;
+	}
+}
+
+
+int Poker_GetHandResult(void* handle, HandResultDTO* result) {
+	if (handle == nullptr)
+		return -1;
+	if (result == nullptr)
+		return -4;
+	try {
+		PokerSession* session = static_cast<PokerSession*>(handle);
+		*result = DTOConverter::convertHandResult(session->getGame().getLastHandResult());
+		return 0;
+	}
+	catch (...) {
+		return -2;
+	}
 }
