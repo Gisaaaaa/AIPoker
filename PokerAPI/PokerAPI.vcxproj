@@ -153,13 +153,21 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="CardDTO.h" />
+    <ClInclude Include="DTOConverter.h" />
     <ClInclude Include="framework.h" />
+    <ClInclude Include="GameStateDTO.h" />
+    <ClInclude Include="HandResultDTO.h" />
+    <ClInclude Include="HandValueDTO.h" />
+    <ClInclude Include="LegalActionsDTO.h" />
+    <ClInclude Include="PlayerDTO.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="PokerAPI.h" />
     <ClInclude Include="PokerSession.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="DTOConverter.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>

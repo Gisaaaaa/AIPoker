@@ -23,5 +23,7 @@ public:
 	bool isGameOver() const;
 
 	const PokerGame& getGame() const;
+	int getHumanPlayerIndex() const;
+	int getAIPlayerIndex() const;
 };
 

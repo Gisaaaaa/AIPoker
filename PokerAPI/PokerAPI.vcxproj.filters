@@ -13,6 +13,9 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="DTO">
+      <UniqueIdentifier>{377d5511-2036-4c13-bd6b-e39244871ea7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -27,6 +30,27 @@
     <ClInclude Include="PokerAPI.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="CardDTO.h">
+      <Filter>DTO</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerDTO.h">
+      <Filter>DTO</Filter>
+    </ClInclude>
+    <ClInclude Include="GameStateDTO.h">
+      <Filter>DTO</Filter>
+    </ClInclude>
+    <ClInclude Include="LegalActionsDTO.h">
+      <Filter>DTO</Filter>
+    </ClInclude>
+    <ClInclude Include="HandValueDTO.h">
+      <Filter>DTO</Filter>
+    </ClInclude>
+    <ClInclude Include="HandResultDTO.h">
+      <Filter>DTO</Filter>
+    </ClInclude>
+    <ClInclude Include="DTOConverter.h">
+      <Filter>DTO</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -40,6 +64,9 @@
     </ClCompile>
     <ClCompile Include="PokerAPI.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="DTOConverter.cpp">
+      <Filter>DTO</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

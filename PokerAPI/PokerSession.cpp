@@ -59,3 +59,11 @@ bool PokerSession::isGameOver() const {
 const PokerGame& PokerSession::getGame() const {
 	return game;
 }
+
+int PokerSession::getHumanPlayerIndex() const {
+	return humanPlayerIndex;
+}
+
+int PokerSession::getAIPlayerIndex() const {
+	return aiPlayerIndex;
+}
