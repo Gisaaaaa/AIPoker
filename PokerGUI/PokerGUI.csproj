@@ -10,10 +10,7 @@
   </PropertyGroup>
 
   <Target Name="CopyPokerAPI" AfterTargets="Build">
-  	<Copy
-  		SourceFiles="$(SolutionDir)x64\$(Configuration)\PokerAPI.dll"
-  		DestinationFolder="$(TargetDir)"
-  		SkipUnchangedFiles="true" />
+  	<Copy SourceFiles="$(SolutionDir)x64\$(Configuration)\PokerAPI.dll" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
   </Target>
 	
 </Project>
