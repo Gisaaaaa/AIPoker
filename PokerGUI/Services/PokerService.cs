@@ -3,6 +3,7 @@ using PokerGUI.Interop.DTO;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using PokerGUI.Models;
 
 namespace PokerGUI.Services
 {
@@ -28,9 +29,9 @@ namespace PokerGUI.Services
         }
 
 
-        public void ApplyHumanAction(int actionType, int amount)
+        public void ApplyHumanAction(ActionType actionType, int amount)
         {
-            CheckResult(NativeMethods.Poker_ApplyHumanAction(handle, actionType, amount));
+            CheckResult(NativeMethods.Poker_ApplyHumanAction(handle, (int)actionType, amount));
         }
 
 
@@ -64,24 +65,24 @@ namespace PokerGUI.Services
         }
 
 
-        public GameStateDTO GetState()
+        public GameState GetState()
         {
             CheckResult(NativeMethods.Poker_GetState(handle, out GameStateDTO result));
-            return result;
+            return ModelConverter.ConvertGameState(result);
         }
 
 
-        public LegalActionsDTO GetLegalActions()
+        public LegalActions GetLegalActions()
         {
             CheckResult(NativeMethods.Poker_GetLegalActions(handle, out LegalActionsDTO result));
-            return result;
+            return ModelConverter.ConvertLegalActions(result);
         }
 
 
-        public HandResultDTO GetHandResult()
+        public HandResult GetHandResult()
         {
             CheckResult(NativeMethods.Poker_GetHandResult(handle, out HandResultDTO result));
-            return result;
+            return ModelConverter.ConvertHandResult(result);
         }
 
 
