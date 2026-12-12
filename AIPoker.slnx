@@ -4,23 +4,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Folder Name="/Commands/" />
-  <Folder Name="/Modles/">
-    <File Path="ActionType.cs" />
-    <File Path="Card.cs" />
-    <File Path="GameStage.cs" />
-    <File Path="GameState.cs" />
-    <File Path="HandRank.cs" />
-    <File Path="HandResult.cs" />
-    <File Path="HandValue.cs" />
-    <File Path="LegalActions.cs" />
-    <File Path="Player.cs" />
-    <File Path="Rank.cs" />
-    <File Path="Suit.cs" />
-  </Folder>
-  <Folder Name="/Resources/" />
-  <Folder Name="/ViewModels/" />
-  <Folder Name="/Views/" />
   <Project Path="PokerAPI/PokerAPI.vcxproj" Id="825c4c07-713d-4fe4-a27b-cf7c363cd14d" />
   <Project Path="PokerEngine/PokerEngine.vcxproj" Id="ea18e00d-5953-46d7-9925-3b34f3304ffc" />
   <Project Path="PokerGUI/PokerGUI.csproj">
