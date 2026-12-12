@@ -5,7 +5,19 @@
     <Platform Name="x86" />
   </Configurations>
   <Folder Name="/Commands/" />
-  <Folder Name="/Modles/" />
+  <Folder Name="/Modles/">
+    <File Path="ActionType.cs" />
+    <File Path="Card.cs" />
+    <File Path="GameStage.cs" />
+    <File Path="GameState.cs" />
+    <File Path="HandRank.cs" />
+    <File Path="HandResult.cs" />
+    <File Path="HandValue.cs" />
+    <File Path="LegalActions.cs" />
+    <File Path="Player.cs" />
+    <File Path="Rank.cs" />
+    <File Path="Suit.cs" />
+  </Folder>
   <Folder Name="/Resources/" />
   <Folder Name="/ViewModels/" />
   <Folder Name="/Views/" />
