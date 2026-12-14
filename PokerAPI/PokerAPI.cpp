@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "PokerAPI.h"
 #include "PokerSession.h"
-#include "RandomAI.h"
+#include "PokerAIFactory.h"
 #include <memory>
 #include <utility>
 #include "DTOConverter.h"
@@ -10,10 +10,9 @@
 //int - 0 for success, -1 for null handle, -2 for exception, -3 for invalid action type, -4 for null result pointer
 //bool - 1 for true, 0 for false, -1 for null handle, -2 for exception
 
-void* Poker_Create(int startingChips, int smallBlind,
-    int bigBlind, int humanPlayerIndex) {
+void* Poker_Create(int startingChips, int smallBlind, int bigBlind, int humanPlayerIndex, int aiType) {
     try {
-        auto ai = std::make_unique<RandomAI>();
+        auto ai = PokerAIFactory::create(static_cast<AIType>(aiType));
         PokerSession* session = new PokerSession(startingChips, smallBlind, bigBlind, humanPlayerIndex, std::move(ai));
         return session;
     }

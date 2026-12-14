@@ -4,7 +4,7 @@
 #include "HandResultDTO.h"
 
 extern "C" __declspec(dllexport)
-void* Poker_Create(int startingChips, int smallBlind, int bigBlind, int humanPlayerIndex);
+void* Poker_Create(int startingChips, int smallBlind, int bigBlind, int humanPlayerIndex, int aiType);
 
 extern "C" __declspec(dllexport)
 void Poker_Destroy(void* handle);

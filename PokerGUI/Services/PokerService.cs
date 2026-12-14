@@ -11,9 +11,9 @@ namespace PokerGUI.Services
     {
         private readonly PokerSafeHandle handle;
 
-        public PokerService(int startingChips, int smallBlind, int bigBlind, int humanPlayerIndex)
+        public PokerService(int startingChips, int smallBlind, int bigBlind, int humanPlayerIndex, AIType aiType)
         {
-            handle = NativeMethods.Poker_Create(startingChips, smallBlind, bigBlind, humanPlayerIndex);
+            handle = NativeMethods.Poker_Create(startingChips, smallBlind, bigBlind, humanPlayerIndex, (int)aiType);
 
             if (handle.IsInvalid)
             {

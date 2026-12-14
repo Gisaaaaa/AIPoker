@@ -6,7 +6,7 @@ namespace PokerGUI.Interop
     internal static class NativeMethods
     {
         [DllImport("PokerAPI.dll", CallingConvention = CallingConvention.Cdecl)]
-        internal static extern PokerSafeHandle Poker_Create(int startingChips, int smallBlind, int bigBlind, int humanPlayerIndex);
+        internal static extern PokerSafeHandle Poker_Create(int startingChips, int smallBlind, int bigBlind, int humanPlayerIndex, int aiType);
 
 
         [DllImport("PokerAPI.dll", CallingConvention = CallingConvention.Cdecl)]

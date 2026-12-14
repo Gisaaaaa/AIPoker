@@ -1,12 +1,929 @@
 ﻿<Window x:Class="PokerGUI.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:PokerGUI"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        xmlns:views="clr-namespace:PokerGUI.Views"
+        Title="AI Poker — Heads-up"
+        Width="1180"
+        Height="820"
+        MinWidth="940"
+        MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#111A24"
+        Foreground="#F0F3F5"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True">
+
+    <Window.Resources>
+
+        <SolidColorBrush x:Key="Muted" Color="#A4B3C0"/>
+        <SolidColorBrush x:Key="Gold" Color="#E0C087"/>
+
+
+        <!-- SECTION LABEL -->
+
+        <Style x:Key="SectionLabel" TargetType="TextBlock">
+
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground"
+                    Value="{StaticResource Muted}"/>
+
+        </Style>
+
+
+        <!-- DEFAULT BUTTON STYLE -->
+
+        <Style TargetType="Button">
+
+            <Setter Property="Background" Value="#2A3A49"/>
+            <Setter Property="Foreground" Value="#F2F4F5"/>
+            <Setter Property="BorderBrush" Value="#405365"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Center"/>
+
+            <Setter Property="VerticalContentAlignment"
+                    Value="Center"/>
+
+            <Setter Property="Template">
+
+                <Setter.Value>
+
+                    <ControlTemplate TargetType="Button">
+
+                        <Border x:Name="Surface"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7"
+                                Padding="{TemplateBinding Padding}">
+
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                RecognizesAccessKey="True"/>
+
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+
+                                <Setter TargetName="Surface"
+                                        Property="Opacity"
+                                        Value="0.85"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+
+                                <Setter TargetName="Surface"
+                                        Property="Opacity"
+                                        Value="0.65"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+
+                                <Setter TargetName="Surface"
+                                        Property="BorderBrush"
+                                        Value="#FFFFFF"/>
+
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+
+                                <Setter TargetName="Surface"
+                                        Property="Background"
+                                        Value="#1D2934"/>
+
+                                <Setter TargetName="Surface"
+                                        Property="BorderBrush"
+                                        Value="#2C3B48"/>
+
+                                <Setter Property="Foreground"
+                                        Value="#748392"/>
+
+                                <Setter Property="Cursor"
+                                        Value="Arrow"/>
+
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+
+        <!-- PRIMARY BUTTON -->
+
+        <Style x:Key="PrimaryButton"
+               TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+
+            <Setter Property="Background" Value="#E0C087"/>
+            <Setter Property="Foreground" Value="#20251F"/>
+            <Setter Property="BorderBrush" Value="#E0C087"/>
+
+        </Style>
+
+
+        <!-- FOLD BUTTON -->
+
+        <Style x:Key="FoldButton"
+               TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+
+            <Setter Property="Background" Value="#54333F"/>
+            <Setter Property="BorderBrush" Value="#85505F"/>
+
+        </Style>
+
+
+        <!-- CALL BUTTON -->
+
+        <Style x:Key="CallButton"
+               TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+
+            <Setter Property="Background" Value="#225B4B"/>
+            <Setter Property="BorderBrush" Value="#3B846F"/>
+
+        </Style>
+
+
+        <!-- BET PRESET BUTTON -->
+
+        <Style x:Key="PresetButton"
+               TargetType="Button"
+               BasedOn="{StaticResource {x:Type Button}}">
+
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="3,0"/>
+
+        </Style>
+
+
+        <!-- CARD COLLECTION STYLE -->
+
+        <Style x:Key="CardRow"
+               TargetType="ItemsControl">
+
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+
+            <Setter Property="ItemsPanel">
+
+                <Setter.Value>
+
+                    <ItemsPanelTemplate>
+
+                        <StackPanel Orientation="Horizontal"/>
+
+                    </ItemsPanelTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+            <Setter Property="ItemTemplate">
+
+                <Setter.Value>
+
+                    <DataTemplate>
+
+                        <views:CardView Margin="4,0"/>
+
+                    </DataTemplate>
+
+                </Setter.Value>
+
+            </Setter>
+
+        </Style>
+
+    </Window.Resources>
+
+
+    <!-- MAIN WINDOW -->
+
+    <Grid Margin="24,18,24,18">
+
+        <Grid.RowDefinitions>
+
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+
+        </Grid.RowDefinitions>
+
+
+        <!-- HEADER -->
+
+        <Grid Grid.Row="0"
+              Margin="0,0,0,16">
+
+            <Grid.ColumnDefinitions>
+
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+
+            </Grid.ColumnDefinitions>
+
+
+            <!-- LOGO -->
+
+            <StackPanel Orientation="Horizontal"
+                        VerticalAlignment="Center">
+
+                <Border Width="42"
+                        Height="42"
+                        Background="#234F43"
+                        BorderBrush="#5E8A76"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Margin="0,0,12,0">
+
+                    <TextBlock Text="♠"
+                               Foreground="{StaticResource Gold}"
+                               FontSize="29"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+
+                </Border>
+
+                <StackPanel>
+
+                    <TextBlock Text="AI POKER"
+                               FontSize="23"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource Gold}"/>
+
+                    <TextBlock Text="HEADS-UP / NO-LIMIT HOLD'EM"
+                               Style="{StaticResource SectionLabel}"/>
+
+                </StackPanel>
+
+            </StackPanel>
+
+
+            <!-- BLINDS AND MATCH BUTTONS -->
+
+            <StackPanel Grid.Column="1"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+
+                <StackPanel Margin="0,0,22,0"
+                            VerticalAlignment="Center">
+
+                    <TextBlock Text="BLINDS"
+                               Style="{StaticResource SectionLabel}"
+                               HorizontalAlignment="Right"/>
+
+                    <TextBlock FontSize="16"
+                               FontWeight="SemiBold"
+                               HorizontalAlignment="Right">
+
+                        <Run Text="{Binding State.SmallBlind, Mode=OneWay}"/>
+                        <Run Text=" / "/>
+                        <Run Text="{Binding State.BigBlind, Mode=OneWay}"/>
+
+                    </TextBlock>
+
+                </StackPanel>
+
+                <Button Content="New match"
+                        Command="{Binding NewGameCommand}"
+                        Margin="0,0,8,0"
+                        ToolTip="Reset both stacks to 1,000. The current match is discarded."/>
+
+                <Button Content="{Binding HandButtonText}"
+                        Command="{Binding StartHandCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        MinWidth="110"/>
+
+            </StackPanel>
+
+        </Grid>
+
+
+        <!-- POKER TABLE AND SIDEBAR -->
+
+        <Grid Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="245"/>
+
+            </Grid.ColumnDefinitions>
+
+
+            <!-- POKER TABLE -->
+
+            <Border Background="#142C29"
+                    BorderBrush="#354B47"
+                    BorderThickness="1"
+                    CornerRadius="16"
+                    Padding="12"
+                    ClipToBounds="True">
+
+                <Viewbox Stretch="Uniform"
+                         StretchDirection="Both">
+
+                    <Grid Width="760"
+                          Height="580">
+
+
+                        <!-- TABLE BACKGROUND -->
+
+                        <Border Margin="8,4"
+                                CornerRadius="170"
+                                BorderBrush="#6C5D46"
+                                BorderThickness="10"
+                                Background="#1D5143">
+
+                            <Border CornerRadius="158"
+                                    BorderBrush="#477D68"
+                                    BorderThickness="1"
+                                    Margin="9">
+
+                                <Border CornerRadius="148"
+                                        BorderBrush="#356B58"
+                                        BorderThickness="1"
+                                        Margin="7"/>
+
+                            </Border>
+
+                        </Border>
+
+
+                        <!-- AI PLAYER -->
+
+                        <StackPanel VerticalAlignment="Top"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,10,0,0">
+
+                            <Border MinWidth="218"
+                                    CornerRadius="9"
+                                    Padding="11,6">
+
+                                <Border.Style>
+
+                                    <Style TargetType="Border">
+
+                                        <Setter Property="Background"
+                                                Value="#203630"/>
+
+                                        <Setter Property="BorderBrush"
+                                                Value="#496257"/>
+
+                                        <Setter Property="BorderThickness"
+                                                Value="1"/>
+
+                                        <Style.Triggers>
+
+                                            <DataTrigger Binding="{Binding AIActive}"
+                                                         Value="True">
+
+                                                <Setter Property="BorderBrush"
+                                                        Value="#E0C087"/>
+
+                                                <Setter Property="BorderThickness"
+                                                        Value="2"/>
+
+                                            </DataTrigger>
+
+                                        </Style.Triggers>
+
+                                    </Style>
+
+                                </Border.Style>
+
+                                <StackPanel>
+
+                                    <StackPanel Orientation="Horizontal"
+                                                HorizontalAlignment="Center">
+
+                                        <TextBlock Text="AI PLAYER"
+                                                   FontWeight="Bold"
+                                                   FontSize="14"/>
+
+                                        <TextBlock Text="{Binding AISeat}"
+                                                   Foreground="{StaticResource Gold}"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="11"
+                                                   Margin="10,2,0,0"/>
+
+                                    </StackPanel>
+
+                                    <TextBlock
+                                        Text="{Binding State.AIPlayer.Chips,
+                                               StringFormat='{}{0:N0} chips'}"
+                                        HorizontalAlignment="Center"
+                                        FontSize="19"
+                                        FontWeight="Bold"/>
+
+                                    <TextBlock Text="{Binding AIPlayerStatus}"
+                                               Foreground="{StaticResource Gold}"
+                                               FontSize="10"
+                                               HorizontalAlignment="Center"/>
+
+                                </StackPanel>
+
+                            </Border>
+
+
+                            <!-- AI CARDS -->
+
+                            <ItemsControl
+                                ItemsSource="{Binding AICards}"
+                                Style="{StaticResource CardRow}"
+                                Margin="0,5,0,0"/>
+
+                            <TextBlock Text="{Binding AIHandText}"
+                                       Foreground="{StaticResource Gold}"
+                                       FontSize="12"
+                                       HorizontalAlignment="Center"
+                                       FontWeight="SemiBold"/>
+
+                        </StackPanel>
+
+
+                        <!-- AI CURRENT BET -->
+
+                        <Border HorizontalAlignment="Right"
+                                VerticalAlignment="Top"
+                                Margin="0,100,125,0"
+                                Background="#204238"
+                                CornerRadius="12"
+                                Padding="9,5">
+
+                            <TextBlock
+                                Text="{Binding State.AIPlayer.CurrentBet,
+                                       StringFormat='Bet {0:N0}'}"
+                                Foreground="#D4E5D9"
+                                FontSize="12"/>
+
+                        </Border>
+
+
+                        <!-- COMMUNITY CARDS AND POT -->
+
+                        <StackPanel HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Margin="0,2,0,0">
+
+                            <StackPanel Orientation="Horizontal"
+                                        HorizontalAlignment="Center"
+                                        Margin="0,0,0,5">
+
+                                <TextBlock Text="{Binding State.Stage}"
+                                           FontSize="11"
+                                           Foreground="#B8D7C9"
+                                           VerticalAlignment="Center"
+                                           Margin="0,0,12,0"/>
+
+                                <Border Background="#173E33"
+                                        CornerRadius="12"
+                                        Padding="12,5">
+
+                                    <TextBlock
+                                        Text="{Binding State.Pot,
+                                               StringFormat='POT  {0:N0}'}"
+                                        FontSize="17"
+                                        FontWeight="Bold"
+                                        Foreground="{StaticResource Gold}"/>
+
+                                </Border>
+
+                            </StackPanel>
+
+                            <ItemsControl
+                                ItemsSource="{Binding BoardCards}"
+                                Style="{StaticResource CardRow}"/>
+
+                        </StackPanel>
+
+
+                        <!-- HUMAN CURRENT BET -->
+
+                        <Border HorizontalAlignment="Left"
+                                VerticalAlignment="Bottom"
+                                Margin="125,0,0,100"
+                                Background="#204238"
+                                CornerRadius="12"
+                                Padding="9,5">
+
+                            <TextBlock
+                                Text="{Binding State.HumanPlayer.CurrentBet,
+                                       StringFormat='Bet {0:N0}'}"
+                                Foreground="#D4E5D9"
+                                FontSize="12"/>
+
+                        </Border>
+
+
+                        <!-- HUMAN PLAYER -->
+
+                        <StackPanel VerticalAlignment="Bottom"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,0,0,10">
+
+                            <TextBlock Text="{Binding HumanHandText}"
+                                       Foreground="{StaticResource Gold}"
+                                       FontSize="12"
+                                       HorizontalAlignment="Center"
+                                       FontWeight="SemiBold"/>
+
+
+                            <!-- HUMAN CARDS -->
+
+                            <ItemsControl
+                                ItemsSource="{Binding HumanCards}"
+                                Style="{StaticResource CardRow}"
+                                Margin="0,0,0,5"/>
+
+                            <Border MinWidth="218"
+                                    CornerRadius="9"
+                                    Padding="11,6">
+
+                                <Border.Style>
+
+                                    <Style TargetType="Border">
+
+                                        <Setter Property="Background"
+                                                Value="#203630"/>
+
+                                        <Setter Property="BorderBrush"
+                                                Value="#496257"/>
+
+                                        <Setter Property="BorderThickness"
+                                                Value="1"/>
+
+                                        <Style.Triggers>
+
+                                            <DataTrigger Binding="{Binding HumanActive}"
+                                                         Value="True">
+
+                                                <Setter Property="BorderBrush"
+                                                        Value="#E0C087"/>
+
+                                                <Setter Property="BorderThickness"
+                                                        Value="2"/>
+
+                                            </DataTrigger>
+
+                                        </Style.Triggers>
+
+                                    </Style>
+
+                                </Border.Style>
+
+                                <StackPanel>
+
+                                    <StackPanel Orientation="Horizontal"
+                                                HorizontalAlignment="Center">
+
+                                        <TextBlock Text="YOU"
+                                                   FontWeight="Bold"
+                                                   FontSize="14"/>
+
+                                        <TextBlock Text="{Binding HumanSeat}"
+                                                   Foreground="{StaticResource Gold}"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="11"
+                                                   Margin="10,2,0,0"/>
+
+                                    </StackPanel>
+
+                                    <TextBlock
+                                        Text="{Binding State.HumanPlayer.Chips,
+                                               StringFormat='{}{0:N0} chips'}"
+                                        HorizontalAlignment="Center"
+                                        FontSize="19"
+                                        FontWeight="Bold"/>
+
+                                    <TextBlock
+                                        Text="{Binding HumanPlayerStatus}"
+                                        Foreground="{StaticResource Gold}"
+                                        FontSize="10"
+                                        HorizontalAlignment="Center"/>
+
+                                </StackPanel>
+
+                            </Border>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                </Viewbox>
+
+            </Border>
+
+
+            <!-- SIDEBAR -->
+
+            <Border Grid.Column="2"
+                    Background="#182530"
+                    BorderBrush="#2E404E"
+                    BorderThickness="1"
+                    CornerRadius="14"
+                    Padding="14">
+
+                <Grid>
+
+                    <Grid.RowDefinitions>
+
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+
+                    </Grid.RowDefinitions>
+
+
+                    <!-- MATCH INFORMATION -->
+
+                    <StackPanel>
+
+                        <TextBlock Text="MATCH"
+                                   Style="{StaticResource SectionLabel}"/>
+
+                        <TextBlock
+                            Text="{Binding HandNumber,
+                                   StringFormat='Hand #{0}'}"
+                            FontSize="22"
+                            FontWeight="SemiBold"
+                            Margin="0,4,0,12"/>
+
+                    </StackPanel>
+
+
+                    <!-- HAND RESULT -->
+
+                    <Border Grid.Row="1"
+                            Background="#21323C"
+                            CornerRadius="8"
+                            Padding="12"
+                            Margin="0,0,0,15">
+
+                        <StackPanel>
+
+                            <TextBlock Text="HAND RESULT"
+                                       Style="{StaticResource SectionLabel}"/>
+
+                            <TextBlock Text="{Binding ResultText}"
+                                       TextWrapping="Wrap"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource Gold}"
+                                       Margin="0,6,0,0"/>
+
+                            <TextBlock Text="{Binding PayoutText}"
+                                       TextWrapping="Wrap"
+                                       FontSize="12"
+                                       Foreground="{StaticResource Muted}"
+                                       Margin="0,5,0,0"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+
+                    <!-- ACTION HISTORY -->
+
+                    <TextBlock Grid.Row="2"
+                               Text="ACTION HISTORY / LATEST FIRST"
+                               Style="{StaticResource SectionLabel}"
+                               Margin="0,0,0,8"/>
+
+                    <ListBox Grid.Row="3"
+                             ItemsSource="{Binding History}"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Foreground="#C7D4DD"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+                        <ListBox.ItemTemplate>
+
+                            <DataTemplate>
+
+                                <TextBlock Text="{Binding}"
+                                           TextWrapping="Wrap"
+                                           FontSize="12"
+                                           Margin="0,5"/>
+
+                            </DataTemplate>
+
+                        </ListBox.ItemTemplate>
+
+                        <ListBox.ItemContainerStyle>
+
+                            <Style TargetType="ListBoxItem">
+
+                                <Setter Property="HorizontalContentAlignment"
+                                        Value="Stretch"/>
+
+                                <Setter Property="Padding" Value="0"/>
+
+                            </Style>
+
+                        </ListBox.ItemContainerStyle>
+
+                    </ListBox>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+
+        <!-- ACTION CONTROLS -->
+
+        <Border Grid.Row="2"
+                Background="#182530"
+                BorderBrush="#2E404E"
+                BorderThickness="1"
+                CornerRadius="14"
+                Padding="15,10"
+                Margin="0,14,0,0">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+
+                </Grid.RowDefinitions>
+
+
+                <!-- GAME STATUS -->
+
+                <TextBlock Text="{Binding StatusText}"
+                           TextWrapping="Wrap"
+                           FontSize="16"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource Gold}"
+                           Margin="0,0,0,8"/>
+
+
+                <!-- BET AMOUNT -->
+
+                <Grid Grid.Row="1"
+                      Margin="0,0,0,9">
+
+                    <Grid.ColumnDefinitions>
+
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Width="225"
+                                Margin="0,0,10,0">
+
+                        <TextBlock Text="{Binding AmountCaption}"
+                                   Foreground="{StaticResource Muted}"
+                                   FontSize="11"/>
+
+                        <TextBlock
+                            Text="{Binding BetAmount,
+                                   StringFormat='{}{0:N0} chips'}"
+                            FontSize="19"
+                            FontWeight="Bold"/>
+
+                    </StackPanel>
+
+
+                    <!-- BET SLIDER -->
+
+                    <StackPanel Grid.Column="1"
+                                VerticalAlignment="Center">
+
+                        <Slider
+                            Minimum="{Binding MinimumBetAmount, Mode=OneWay}"
+                            Maximum="{Binding MaximumBetAmount, Mode=OneWay}"
+                            Value="{Binding BetAmount,
+                                    Mode=TwoWay,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                            TickFrequency="1"
+                            IsSnapToTickEnabled="True"
+                            SmallChange="1"
+                            LargeChange="10"
+                            IsEnabled="{Binding CanAdjustAmount}"
+                            AutoToolTipPlacement="TopLeft"
+                            AutoToolTipPrecision="0"/>
+
+                        <Grid Margin="0,2,0,0">
+
+                            <TextBlock
+                                Text="{Binding MinimumBetAmount,
+                                       StringFormat='Min {0:N0}'}"
+                                Foreground="{StaticResource Muted}"
+                                FontSize="10"/>
+
+                            <TextBlock
+                                Text="{Binding MaximumBetAmount,
+                                       StringFormat='Max {0:N0}'}"
+                                Foreground="{StaticResource Muted}"
+                                FontSize="10"
+                                HorizontalAlignment="Right"/>
+
+                        </Grid>
+
+                    </StackPanel>
+
+
+                    <!-- BET PRESETS -->
+
+                    <StackPanel Grid.Column="2"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                Margin="10,0,0,0">
+
+                        <Button Content="Min"
+                                Command="{Binding MinCommand}"
+                                Style="{StaticResource PresetButton}"/>
+
+                        <Button Content="½ pot"
+                                Command="{Binding HalfPotCommand}"
+                                Style="{StaticResource PresetButton}"/>
+
+                        <Button Content="Pot"
+                                Command="{Binding PotCommand}"
+                                Style="{StaticResource PresetButton}"/>
+
+                        <Button Content="Max"
+                                Command="{Binding MaxCommand}"
+                                Style="{StaticResource PresetButton}"/>
+
+                    </StackPanel>
+
+                </Grid>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <UniformGrid Grid.Row="2"
+                             Columns="6"
+                             Rows="1">
+
+                    <Button Content="Fold"
+                            Command="{Binding FoldCommand}"
+                            Style="{StaticResource FoldButton}"
+                            Margin="0,0,4,0"/>
+
+                    <Button Content="Check"
+                            Command="{Binding CheckCommand}"
+                            Margin="4,0"/>
+
+                    <Button
+                        Content="{Binding LegalActions.CallAmount}"
+                        ContentStringFormat="Call {0:N0}"
+                        Command="{Binding CallCommand}"
+                        Style="{StaticResource CallButton}"
+                        Margin="4,0"/>
+
+                    <Button
+                        Content="{Binding BetAmount}"
+                        ContentStringFormat="Bet {0:N0}"
+                        Command="{Binding BetCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        Margin="4,0"/>
+
+                    <Button
+                        Content="{Binding BetAmount}"
+                        ContentStringFormat="Raise {0:N0}"
+                        Command="{Binding RaiseCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        Margin="4,0"/>
+
+                    <Button Content="All-in"
+                            Command="{Binding AllInCommand}"
+                            Margin="4,0,0,0"/>
+
+                </UniformGrid>
+
+            </Grid>
+
+        </Border>
 
     </Grid>
+
 </Window>

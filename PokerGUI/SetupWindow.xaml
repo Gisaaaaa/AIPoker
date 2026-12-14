@@ -1,0 +1,120 @@
+﻿<Window x:Class="PokerGUI.SetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AI Poker - Match Settings"
+        Width="440"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#111A24"
+        Foreground="#F0F3F5"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="#203041"/>
+            <Setter Property="Foreground" Value="#F0F3F5"/>
+            <Setter Property="BorderBrush" Value="#344354"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="0,6,0,18"/>
+            <Setter Property="CaretBrush" Value="White"/>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0,5"/>
+        </Style>
+
+    </Window.Resources>
+
+    <StackPanel Margin="32">
+
+        <TextBlock Text="♠ AI POKER"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   Foreground="#E0C087"
+                   HorizontalAlignment="Center"/>
+
+        <TextBlock Text="HEADS-UP NO-LIMIT HOLD'EM"
+                   Foreground="#94A3B8"
+                   FontSize="11"
+                   HorizontalAlignment="Center"
+                   Margin="0,4,0,25"/>
+
+        <Separator Background="#344354"
+                   Margin="0,0,0,20"/>
+
+        <TextBlock Text="Match settings"
+                   FontSize="22"
+                   FontWeight="SemiBold"
+                   Margin="0,0,0,20"/>
+
+        <TextBlock Text="Starting chips per player"/>
+
+        <TextBox x:Name="StartingChipsInput"
+                 Text="{Binding StartingChips,
+                                UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Grid>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+
+                <TextBlock Text="Small blind"/>
+
+                <TextBox x:Name="SmallBlindInput"
+                         Text="{Binding SmallBlind,
+                                        UpdateSourceTrigger=PropertyChanged}"/>
+
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+
+                <TextBlock Text="Big blind"/>
+
+                <TextBox x:Name="BigBlindInput"
+                         Text="{Binding BigBlind,
+                                        UpdateSourceTrigger=PropertyChanged}"/>
+
+            </StackPanel>
+
+        </Grid>
+
+        <TextBlock Text="AI opponent"/>
+
+        <ComboBox ItemsSource="{Binding AvailableAITypes}"
+                  SelectedItem="{Binding SelectedAI, Mode=TwoWay}"
+                  FontSize="16"
+                  Padding="10"
+                  Margin="0,6,0,16"/>
+
+        <TextBlock Text="{Binding ErrorMessage}"
+                   Foreground="#F87171"
+                   TextWrapping="Wrap"
+                   Margin="0,0,0,12"/>
+
+        <Button Content="Start match"
+                Background="#E0C087"
+                Foreground="#111A24"
+                IsDefault="True"
+                Click="StartMatch_Click"/>
+
+        <Button Content="Cancel"
+                Background="#203041"
+                Foreground="#F0F3F5"
+                IsCancel="True"/>
+
+    </StackPanel>
+
+</Window>

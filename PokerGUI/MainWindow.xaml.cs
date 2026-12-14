@@ -1,26 +1,54 @@
-﻿using PokerGUI.Interop;
-using PokerGUI.Services;
-using System.Text;
+﻿using System;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using PokerGUI.Models;
+using PokerGUI.ViewModels;
 
 namespace PokerGUI
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        private readonly PokerViewModel viewModel;
+
+        internal MainWindow(GameSettings settings)
         {
             InitializeComponent();
+
+            viewModel = new PokerViewModel(
+                settings,
+                RequestSettings
+            );
+
+            try
+            {
+                DataContext = viewModel;
+            }
+            catch
+            {
+                viewModel.Dispose();
+                throw;
+            }
+        }
+
+        private GameSettings? RequestSettings()
+        {
+            var window = new SetupWindow
+            {
+                Owner = this,
+
+                WindowStartupLocation =
+                    WindowStartupLocation.CenterOwner
+            };
+
+            return window.ShowDialog() == true
+                ? window.Settings
+                : null;
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            viewModel.Dispose();
+
+            base.OnClosed(e);
         }
     }
 }
