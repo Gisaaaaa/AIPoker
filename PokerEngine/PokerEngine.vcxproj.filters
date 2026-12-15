@@ -93,6 +93,12 @@
     <ClInclude Include="MonteCarloEquityCalculator.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="ExactEquityCalculator.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="EquityUtils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -126,6 +132,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="MonteCarloEquityCalculator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ExactEquityCalculator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="EquityUtils.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

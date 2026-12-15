@@ -1,4 +1,4 @@
-#include <iostream>
+/*#include <iostream>
 #include <exception>
 #include "Tests.h"
 
@@ -92,4 +92,25 @@ int main() {
             std::cout << "Error: " << e.what() << '\n';
         }
     }
+}*/
+
+#include <iostream>
+#include <exception>
+#include "MonteCarloTest.h"
+
+int main()
+{
+    try
+    {
+        MonteCarloTest::runAll();
+    }
+    catch (const std::exception& ex)
+    {
+        std::cerr << "\nTEST FAILED: "
+            << ex.what() << '\n';
+
+        return 1;
+    }
+
+    return 0;
 }

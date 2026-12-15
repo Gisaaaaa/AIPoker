@@ -112,6 +112,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>$(SolutionDir)PokerEngine;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <Optimization>MaxSpeed</Optimization>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -149,6 +150,7 @@
     <ClCompile Include="HandEvaluatorTest.cpp" />
     <ClCompile Include="HeadsUpEvaluator.cpp" />
     <ClCompile Include="LegalActionsTest.cpp" />
+    <ClCompile Include="MonteCarloTest.cpp" />
     <ClCompile Include="ParallerPerformanceTest.cpp" />
     <ClCompile Include="PerformanceTest.cpp" />
     <ClCompile Include="PokerTests.cpp" />
@@ -161,6 +163,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="MonteCarloTest.h" />
     <ClInclude Include="Tests.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
