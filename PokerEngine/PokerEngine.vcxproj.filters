@@ -34,6 +34,12 @@
     <Filter Include="AI\AIBase">
       <UniqueIdentifier>{af26808b-deff-4132-bb30-d6aa8b33e248}</UniqueIdentifier>
     </Filter>
+    <Filter Include="AI\MonteCarloAI\Equity">
+      <UniqueIdentifier>{e111573b-802e-4ad9-b83e-3e2e48ce0f96}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AI\MonteCarloAI\Math">
+      <UniqueIdentifier>{1582257b-1637-4d8c-83ab-614ffb763874}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -96,21 +102,6 @@
     <ClInclude Include="HandEvaluator.h">
       <Filter>Evaluation</Filter>
     </ClInclude>
-    <ClInclude Include="EquityCalculator.h">
-      <Filter>AI\MonteCarloAI</Filter>
-    </ClInclude>
-    <ClInclude Include="EquityResult.h">
-      <Filter>AI\MonteCarloAI</Filter>
-    </ClInclude>
-    <ClInclude Include="EquityUtils.h">
-      <Filter>AI\MonteCarloAI</Filter>
-    </ClInclude>
-    <ClInclude Include="ExactEquityCalculator.h">
-      <Filter>AI\MonteCarloAI</Filter>
-    </ClInclude>
-    <ClInclude Include="MonteCarloEquityCalculator.h">
-      <Filter>AI\MonteCarloAI</Filter>
-    </ClInclude>
     <ClInclude Include="RandomAI.h">
       <Filter>AI\RandomAI</Filter>
     </ClInclude>
@@ -122,6 +113,24 @@
     </ClInclude>
     <ClInclude Include="PokerAIFactory.h">
       <Filter>AI\AIBase</Filter>
+    </ClInclude>
+    <ClInclude Include="EquityCalculator.h">
+      <Filter>AI\MonteCarloAI\Equity</Filter>
+    </ClInclude>
+    <ClInclude Include="EquityResult.h">
+      <Filter>AI\MonteCarloAI\Equity</Filter>
+    </ClInclude>
+    <ClInclude Include="EquityUtils.h">
+      <Filter>AI\MonteCarloAI\Equity</Filter>
+    </ClInclude>
+    <ClInclude Include="ExactEquityCalculator.h">
+      <Filter>AI\MonteCarloAI\Equity</Filter>
+    </ClInclude>
+    <ClInclude Include="MonteCarloEquityCalculator.h">
+      <Filter>AI\MonteCarloAI\Equity</Filter>
+    </ClInclude>
+    <ClInclude Include="PokerMath.h">
+      <Filter>AI\MonteCarloAI\Math</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -149,23 +158,26 @@
     <ClCompile Include="HandValue.cpp">
       <Filter>Evaluation</Filter>
     </ClCompile>
-    <ClCompile Include="EquityCalculator.cpp">
-      <Filter>AI\MonteCarloAI</Filter>
-    </ClCompile>
-    <ClCompile Include="EquityUtils.cpp">
-      <Filter>AI\MonteCarloAI</Filter>
-    </ClCompile>
-    <ClCompile Include="ExactEquityCalculator.cpp">
-      <Filter>AI\MonteCarloAI</Filter>
-    </ClCompile>
-    <ClCompile Include="MonteCarloEquityCalculator.cpp">
-      <Filter>AI\MonteCarloAI</Filter>
-    </ClCompile>
     <ClCompile Include="RandomAI.cpp">
       <Filter>AI\RandomAI</Filter>
     </ClCompile>
     <ClCompile Include="PokerAIFactory.cpp">
       <Filter>AI\AIBase</Filter>
+    </ClCompile>
+    <ClCompile Include="EquityCalculator.cpp">
+      <Filter>AI\MonteCarloAI\Equity</Filter>
+    </ClCompile>
+    <ClCompile Include="EquityUtils.cpp">
+      <Filter>AI\MonteCarloAI\Equity</Filter>
+    </ClCompile>
+    <ClCompile Include="ExactEquityCalculator.cpp">
+      <Filter>AI\MonteCarloAI\Equity</Filter>
+    </ClCompile>
+    <ClCompile Include="MonteCarloEquityCalculator.cpp">
+      <Filter>AI\MonteCarloAI\Equity</Filter>
+    </ClCompile>
+    <ClCompile Include="PokerMath.cpp">
+      <Filter>AI\MonteCarloAI\Math</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
