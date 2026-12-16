@@ -94,7 +94,10 @@ int main() {
     }
 }*/
 
-#include <iostream>
+
+
+
+/*#include <iostream>
 #include <exception>
 #include "MonteCarloTest.h"
 
@@ -103,6 +106,29 @@ int main()
     try
     {
         MonteCarloTest::runAll();
+    }
+    catch (const std::exception& ex)
+    {
+        std::cerr << "\nTEST FAILED: "
+            << ex.what() << '\n';
+
+        return 1;
+    }
+
+    return 0;
+}*/
+
+
+
+#include <iostream>
+#include <exception>
+#include "ExactEquityTests.h"
+
+int main()
+{
+    try
+    {
+        ExactEquityTests::runAll();
     }
     catch (const std::exception& ex)
     {

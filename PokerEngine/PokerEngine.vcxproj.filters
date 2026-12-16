@@ -13,6 +13,27 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="Cards">
+      <UniqueIdentifier>{6430647d-6b01-450c-ad0c-6ac824b4d62c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Game">
+      <UniqueIdentifier>{2d4f1586-149e-441c-8ee2-158bce6d14c9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Evaluation">
+      <UniqueIdentifier>{c5faa4f6-4cd5-410c-af9e-a9b3bef9846e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AI">
+      <UniqueIdentifier>{5337194c-adb7-4555-996e-3ab6c9350dd1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AI\MonteCarloAI">
+      <UniqueIdentifier>{88dec1ed-d72d-4ad6-bb89-4c6381f750dd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AI\RandomAI">
+      <UniqueIdentifier>{33666058-24af-4741-91f4-b8167a83d27b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AI\AIBase">
+      <UniqueIdentifier>{af26808b-deff-4132-bb30-d6aa8b33e248}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -21,83 +42,86 @@
     <ClInclude Include="pch.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Card.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Deck.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="resource.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="HandRank.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="HandValue.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="HandEvaluator.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Player.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Rank.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Suit.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ActionType.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Action.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="GameStage.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="GameState.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="PokerGame.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="PlayerObservation.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="LegalActions.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="PokerAI.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="RandomAI.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PCG32.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Card.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="Deck.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="PokerGame.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GameState.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GameStage.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Action.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="ActionType.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="LegalActions.h">
+      <Filter>Game</Filter>
+    </ClInclude>
     <ClInclude Include="HandResult.h">
-      <Filter>Header Files</Filter>
+      <Filter>Game</Filter>
     </ClInclude>
-    <ClInclude Include="AIType.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="PlayerObservation.h">
+      <Filter>Game</Filter>
     </ClInclude>
-    <ClInclude Include="PokerAIFactory.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Suit.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="Rank.h">
+      <Filter>Cards</Filter>
+    </ClInclude>
+    <ClInclude Include="HandRank.h">
+      <Filter>Evaluation</Filter>
+    </ClInclude>
+    <ClInclude Include="HandValue.h">
+      <Filter>Evaluation</Filter>
+    </ClInclude>
+    <ClInclude Include="HandEvaluator.h">
+      <Filter>Evaluation</Filter>
+    </ClInclude>
+    <ClInclude Include="EquityCalculator.h">
+      <Filter>AI\MonteCarloAI</Filter>
     </ClInclude>
     <ClInclude Include="EquityResult.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="MonteCarloEquityCalculator.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="ExactEquityCalculator.h">
-      <Filter>Header Files</Filter>
+      <Filter>AI\MonteCarloAI</Filter>
     </ClInclude>
     <ClInclude Include="EquityUtils.h">
-      <Filter>Header Files</Filter>
+      <Filter>AI\MonteCarloAI</Filter>
+    </ClInclude>
+    <ClInclude Include="ExactEquityCalculator.h">
+      <Filter>AI\MonteCarloAI</Filter>
+    </ClInclude>
+    <ClInclude Include="MonteCarloEquityCalculator.h">
+      <Filter>AI\MonteCarloAI</Filter>
+    </ClInclude>
+    <ClInclude Include="RandomAI.h">
+      <Filter>AI\RandomAI</Filter>
+    </ClInclude>
+    <ClInclude Include="AIType.h">
+      <Filter>AI\AIBase</Filter>
+    </ClInclude>
+    <ClInclude Include="PokerAI.h">
+      <Filter>AI\AIBase</Filter>
+    </ClInclude>
+    <ClInclude Include="PokerAIFactory.h">
+      <Filter>AI\AIBase</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -105,40 +129,43 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Card.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Cards</Filter>
     </ClCompile>
     <ClCompile Include="Deck.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="HandValue.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="HandEvaluator.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Player.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Cards</Filter>
     </ClCompile>
     <ClCompile Include="GameState.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Game</Filter>
     </ClCompile>
     <ClCompile Include="PokerGame.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>Game</Filter>
     </ClCompile>
-    <ClCompile Include="RandomAI.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="Player.cpp">
+      <Filter>Game</Filter>
     </ClCompile>
-    <ClCompile Include="PokerAIFactory.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="HandEvaluator.cpp">
+      <Filter>Evaluation</Filter>
     </ClCompile>
-    <ClCompile Include="MonteCarloEquityCalculator.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="HandValue.cpp">
+      <Filter>Evaluation</Filter>
     </ClCompile>
-    <ClCompile Include="ExactEquityCalculator.cpp">
-      <Filter>Source Files</Filter>
+    <ClCompile Include="EquityCalculator.cpp">
+      <Filter>AI\MonteCarloAI</Filter>
     </ClCompile>
     <ClCompile Include="EquityUtils.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>AI\MonteCarloAI</Filter>
+    </ClCompile>
+    <ClCompile Include="ExactEquityCalculator.cpp">
+      <Filter>AI\MonteCarloAI</Filter>
+    </ClCompile>
+    <ClCompile Include="MonteCarloEquityCalculator.cpp">
+      <Filter>AI\MonteCarloAI</Filter>
+    </ClCompile>
+    <ClCompile Include="RandomAI.cpp">
+      <Filter>AI\RandomAI</Filter>
+    </ClCompile>
+    <ClCompile Include="PokerAIFactory.cpp">
+      <Filter>AI\AIBase</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

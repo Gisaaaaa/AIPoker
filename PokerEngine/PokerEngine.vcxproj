@@ -157,6 +157,7 @@
     <ClInclude Include="AIType.h" />
     <ClInclude Include="Card.h" />
     <ClInclude Include="Deck.h" />
+    <ClInclude Include="EquityCalculator.h" />
     <ClInclude Include="EquityResult.h" />
     <ClInclude Include="EquityUtils.h" />
     <ClInclude Include="ExactEquityCalculator.h" />
@@ -184,6 +185,7 @@
   <ItemGroup>
     <ClCompile Include="Card.cpp" />
     <ClCompile Include="Deck.cpp" />
+    <ClCompile Include="EquityCalculator.cpp" />
     <ClCompile Include="EquityUtils.cpp" />
     <ClCompile Include="ExactEquityCalculator.cpp" />
     <ClCompile Include="GameState.cpp" />

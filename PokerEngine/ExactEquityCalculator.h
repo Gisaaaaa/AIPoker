@@ -7,13 +7,13 @@
 class ExactEquityCalculator
 {
 private:
-	EquityResult calculateFlop(const std::array<Card, 2>& holeCards, std::array<Card, 5>& board, const std::array<Card, 52>& unknownCards, int unknownCardCount);
+	static EquityResult calculateFlop(const std::array<Card, 2>& holeCards, std::array<Card, 5>& board, const std::array<Card, 52>& unknownCards, int unknownCardCount);
 
-	EquityResult calculateTurn(const std::array<Card, 2>& holeCards, std::array<Card, 5>& board, const std::array<Card, 52>& unknownCards, int unknownCardCount);
+	static EquityResult calculateTurn(const std::array<Card, 2>& holeCards, std::array<Card, 5>& board, const std::array<Card, 52>& unknownCards, int unknownCardCount);
 
-	EquityResult calculateRiver(const std::array<Card, 2>& holeCards, const std::array<Card, 5>& board, const std::array<Card, 52>& unknownCards, int unknownCardCount);
+	static EquityResult calculateRiver(const std::array<Card, 2>& holeCards, const std::array<Card, 5>& board, const std::array<Card, 52>& unknownCards, int unknownCardCount);
 	
 public:
-	EquityResult calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards);
+	static EquityResult calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards);
 };
 

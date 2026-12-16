@@ -146,6 +146,7 @@
   <ItemGroup>
     <ClCompile Include="AllInTest.cpp" />
     <ClCompile Include="ConectionTest.cpp" />
+    <ClCompile Include="ExactEquityTests.cpp" />
     <ClCompile Include="GameFlowTest.cpp" />
     <ClCompile Include="HandEvaluatorTest.cpp" />
     <ClCompile Include="HeadsUpEvaluator.cpp" />
@@ -163,6 +164,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ExactEquityTests.h" />
     <ClInclude Include="MonteCarloTest.h" />
     <ClInclude Include="Tests.h" />
   </ItemGroup>
