@@ -1,20 +1,24 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-	<PlatformTarget>x64</PlatformTarget>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <UseWPF>true</UseWPF>
-  </PropertyGroup>
+	<PropertyGroup>
+		<PlatformTarget>x64</PlatformTarget>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <Folder Include="Resources\" />
-  </ItemGroup>
+	<ItemGroup>
+		<Folder Include="Resources\" />
+	</ItemGroup>
 
-  <Target Name="CopyPokerAPI" AfterTargets="Build">
-  	<Copy SourceFiles="$(SolutionDir)x64\$(Configuration)\PokerAPI.dll" DestinationFolder="$(TargetDir)" SkipUnchangedFiles="true" />
-  </Target>
-	
+	<Target Name="CopyPokerAPI" AfterTargets="Build">
+		<Copy
+		  SourceFiles="$(SolutionDir)x64\$(Configuration)\PokerAPI.dll"
+		  DestinationFolder="$(TargetDir)"
+		  SkipUnchangedFiles="true" />
+	</Target>
+
 </Project>
