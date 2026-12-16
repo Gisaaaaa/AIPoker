@@ -10,8 +10,8 @@ private:
 	EquityCalculator equityCalculator;
 
 
-	Action decideFacingBet(double equity, int pot, const LegalActions& legalActions);
-	Action decideWithoutFacingBet(double equity, int pot, const LegalActions& legalActions);
+	Action decideFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
+	Action decideWithoutFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
 
 	int calculateBetAmount(double equity, int pot, const LegalActions& legalActions);
 

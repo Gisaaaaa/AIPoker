@@ -10,21 +10,23 @@ Action MonteCarloAI::getAction(const PlayerObservation& observation, const Legal
     EquityResult equity = equityCalculator.calculate(observation.holeCards, std::span<const Card>(observation.communityCards.data(), observation.communityCardCount));
 
     if (legalActions.callAmount > 0)
-        return decideFacingBet(equity.getEquity(), observation.pot, legalActions);
+        return decideFacingBet(equity.getEquity(), observation, legalActions);
 
-    return decideWithoutFacingBet(equity.getEquity(), observation.pot, legalActions);
+    return decideWithoutFacingBet(equity.getEquity(), observation, legalActions);
 }
 
 
 
-Action MonteCarloAI::decideFacingBet(double equity, int pot, const LegalActions& legalActions) {
+Action MonteCarloAI::decideFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions) {
 
     if (legalActions.canRaise && equity >= 0.7){
-        return Action{ ActionType::Raise, calculateRaiseAmount(equity, pot, legalActions) };
+        return Action{ ActionType::Raise, calculateRaiseAmount(equity, observation.pot, legalActions) };
     }
 
     if (legalActions.canCall) {
-        double callEV = PokerMath::calculateCallExpectedValue(equity, pot, legalActions.callAmount);
+
+        int effectivePot = PokerMath::calculateEffectivePot(observation.pot, observation.currentBet, observation.opponentCurrentBet, legalActions.callAmount);
+        double callEV = PokerMath::calculateCallExpectedValue(equity, effectivePot, legalActions.callAmount);
 
         if (callEV >= 0)
             return Action{ ActionType::Call, legalActions.callAmount };
@@ -37,14 +39,14 @@ Action MonteCarloAI::decideFacingBet(double equity, int pot, const LegalActions&
 }
 
 
-Action MonteCarloAI::decideWithoutFacingBet(double equity, int pot, const LegalActions& legalActions) {
+Action MonteCarloAI::decideWithoutFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions) {
 
     if (legalActions.canRaise && equity >= 0.7){
-        return Action{ ActionType::Raise, calculateRaiseAmount(equity, pot, legalActions) };
+        return Action{ ActionType::Raise, calculateRaiseAmount(equity, observation.pot, legalActions) };
     }
 
     if (legalActions.canBet && equity >= 0.6) {
-        return Action{ ActionType::Bet, calculateBetAmount(equity, pot, legalActions) };
+        return Action{ ActionType::Bet, calculateBetAmount(equity, observation.pot, legalActions) };
     }
 
     if (legalActions.canCheck)
