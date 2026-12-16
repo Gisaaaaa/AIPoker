@@ -6,14 +6,16 @@
 class MonteCarloAI : public PokerAI
 {
 private:
-	static const std::uint64_t numberOfSimulations = 10000000;
+	static const std::uint64_t numberOfSimulations = 1000000;
 	EquityCalculator equityCalculator;
 
 
 	Action decideFacingBet(double equity, int pot, const LegalActions& legalActions);
 	Action decideWithoutFacingBet(double equity, int pot, const LegalActions& legalActions);
 
-	int getLegalBetAmount(int amount, int maxBet, int minBet);
+	int calculateBetAmount(double equity, int pot, const LegalActions& legalActions);
+
+	int calculateRaiseAmount(double equity, int pot, const LegalActions& legalActions);
 
 public:
 	MonteCarloAI();

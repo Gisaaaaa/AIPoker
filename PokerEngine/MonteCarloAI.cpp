@@ -18,6 +18,11 @@ Action MonteCarloAI::getAction(const PlayerObservation& observation, const Legal
 
 
 Action MonteCarloAI::decideFacingBet(double equity, int pot, const LegalActions& legalActions) {
+
+    if (legalActions.canRaise && equity >= 0.7){
+        return Action{ ActionType::Raise, calculateRaiseAmount(equity, pot, legalActions) };
+    }
+
     if (legalActions.canCall) {
         double callEV = PokerMath::calculateCallExpectedValue(equity, pot, legalActions.callAmount);
 
@@ -34,17 +39,12 @@ Action MonteCarloAI::decideFacingBet(double equity, int pot, const LegalActions&
 
 Action MonteCarloAI::decideWithoutFacingBet(double equity, int pot, const LegalActions& legalActions) {
 
+    if (legalActions.canRaise && equity >= 0.7){
+        return Action{ ActionType::Raise, calculateRaiseAmount(equity, pot, legalActions) };
+    }
+
     if (legalActions.canBet && equity >= 0.6) {
-        if (equity < 0.6)
-            return Action{ ActionType::Check, 0 };
-
-        if (equity < 0.75)
-            return (Action{ ActionType::Bet, getLegalBetAmount(pot * 0.5, legalActions.maxBet, legalActions.minBet) });
-
-        if(equity < 0.9)
-            return (Action{ ActionType::Bet, getLegalBetAmount(pot * 0.75, legalActions.maxBet, legalActions.minBet) });
-
-        return (Action{ ActionType::Bet, getLegalBetAmount(pot, legalActions.maxBet, legalActions.minBet) });
+        return Action{ ActionType::Bet, calculateBetAmount(equity, pot, legalActions) };
     }
 
     if (legalActions.canCheck)
@@ -55,8 +55,43 @@ Action MonteCarloAI::decideWithoutFacingBet(double equity, int pot, const LegalA
 
 
 
-int MonteCarloAI::getLegalBetAmount(int amount, int maxBet, int minBet) {
-    amount = max(amount, minBet);
-    amount = min(amount, maxBet);
+int MonteCarloAI::calculateBetAmount(double equity, int pot, const LegalActions& legalActions) {
+
+    double amount = 0;
+
+    if (equity < 0.75)
+        amount = pot * 0.5;
+
+    else if (equity < 0.9)
+        amount = pot * 0.75;
+
+    else
+        amount = pot;
+
+    amount = max(amount, legalActions.minBet);
+    amount = min(amount, legalActions.maxBet);
+
     return amount;
+}
+
+int MonteCarloAI::calculateRaiseAmount(double equity, int pot, const LegalActions& legalActions) {
+
+    double raisePercentage = 0;
+
+    if (equity < 0.8)
+        raisePercentage = 0.5;
+
+    else if (equity < 0.9)
+        raisePercentage = 0.75;
+
+    else
+        raisePercentage = 1;
+
+    int potAfterCall = pot + legalActions.callAmount;
+    int raiseAmount = legalActions.callAmount + potAfterCall * raisePercentage;
+
+    raiseAmount = max(raiseAmount, legalActions.minRaise);
+    raiseAmount = min(raiseAmount, legalActions.maxRaise);
+
+    return raiseAmount;
 }

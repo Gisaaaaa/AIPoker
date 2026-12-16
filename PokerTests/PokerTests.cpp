@@ -120,7 +120,7 @@ int main()
 
 
 
-#include <iostream>
+/*include <iostream>
 #include <exception>
 #include "ExactEquityTests.h"
 
@@ -133,6 +133,28 @@ int main()
     catch (const std::exception& ex)
     {
         std::cerr << "\nTEST FAILED: "
+            << ex.what() << '\n';
+
+        return 1;
+    }
+
+    return 0;
+}*/
+
+#include <iostream>
+#include <exception>
+#include "MonteCarloAITests.h"
+
+int main()
+{
+    try
+    {
+        MonteCarloAITests::runAll();
+    }
+    catch (const std::exception& ex)
+    {
+        std::cerr
+            << "\nTEST FAILED: "
             << ex.what() << '\n';
 
         return 1;
