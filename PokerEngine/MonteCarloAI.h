@@ -6,8 +6,8 @@
 class MonteCarloAI : public PokerAI
 {
 private:
+	static const std::uint64_t numberOfSimulations = 10000000;
 	EquityCalculator equityCalculator;
-	std::uint64_t numberOfSimulations = 10000000;
 
 public:
 	MonteCarloAI();

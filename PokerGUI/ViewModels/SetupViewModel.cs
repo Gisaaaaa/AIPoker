@@ -9,7 +9,7 @@ namespace PokerGUI.ViewModels
         private int smallBlind = 10;
         private int bigBlind = 20;
 
-        private AIType selectedAI = AIType.Random;
+        private AIType selectedAI = AIType.MonteCarloAI;
 
         private string errorMessage = "";
 

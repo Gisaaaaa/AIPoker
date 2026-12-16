@@ -5,17 +5,25 @@
 MonteCarloAI::MonteCarloAI() : equityCalculator(numberOfSimulations) {
 }
 
-Action MonteCarloAI::getAction(const PlayerObservation& observation, const LegalActions& legalActions) {
+Action MonteCarloAI::getAction(const PlayerObservation& observation, const LegalActions& legalActions)
+{
 
-	if (legalActions.canCheck)
-		return Action{ ActionType::Check, 0 };
+    if (legalActions.canCheck)
+        return Action{ ActionType::Check, 0 };
 
-	EquityResult equity = equityCalculator.calculate(observation.holeCards, observation.communityCards);
+    if (legalActions.canCall)
+    {
 
-	double callEV = PokerMath::calculateCallExpectedValue(equity.getEquity(), observation.pot, legalActions.callAmount);
+        EquityResult equity = equityCalculator.calculate(observation.holeCards, std::span<const Card>(observation.communityCards.data(), observation.communityCardCount));
 
-	if (callEV >= 0)
-		return Action{ ActionType::Call, legalActions.callAmount };
+        double callEV = PokerMath::calculateCallExpectedValue(equity.getEquity(), observation.pot, legalActions.callAmount);
 
-	return Action{ ActionType::Fold, 0 };
+        if (callEV >= 0.0)
+            return Action{ ActionType::Call, legalActions.callAmount };
+    }
+
+    if (legalActions.canFold)
+        return Action{ ActionType::Fold, 0 };
+
+    throw std::logic_error("No supported legal action");
 }

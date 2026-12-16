@@ -2,6 +2,7 @@
 {
     internal enum AIType
     {
-        Random = 0
+        RandomAI = 0,
+        MonteCarloAI
     }
 }
