@@ -6,6 +6,12 @@
 class MonteCarloAI : public PokerAI
 {
 private:
+	struct ActionValue
+	{
+		Action action;
+		double expectedValue;
+	};
+
 	static const std::uint64_t numberOfSimulations = 1000000;
 	EquityCalculator equityCalculator;
 
@@ -13,8 +19,8 @@ private:
 	Action decideFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
 	Action decideWithoutFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
 
-	int calculateBetAmount(double equity, int pot, const LegalActions& legalActions);
-	int calculateRaiseAmount(double equity, int pot, const LegalActions& legalActions);
+	ActionValue findBestBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
+	ActionValue findBestRaise(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
 
 	double estimateFoldProbabillity(const PlayerObservation& observation, int amount, int currentCall);
 

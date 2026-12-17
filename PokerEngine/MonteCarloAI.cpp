@@ -3,6 +3,7 @@
 #include "PokerMath.h"
 #include <limits>
 
+
 MonteCarloAI::MonteCarloAI() : equityCalculator(numberOfSimulations) {
 }
 
@@ -17,6 +18,7 @@ Action MonteCarloAI::getAction(const PlayerObservation& observation, const Legal
 
     if (legalActions.canCheck) {
         double checkEV = PokerMath::calculateCheckExpectedValue(equity, observation.pot);
+
         if (checkEV > bestEV) {
             bestAction = Action{ ActionType::Check, 0 };
             bestEV = checkEV;
@@ -33,6 +35,7 @@ Action MonteCarloAI::getAction(const PlayerObservation& observation, const Legal
     if (legalActions.canCall) {
         int effectivePot = PokerMath::calculateEffectivePot(observation.pot, observation.currentBet, observation.opponentCurrentBet, legalActions.callAmount);
         double callEV = PokerMath::calculateCallExpectedValue(equity, effectivePot, legalActions.callAmount);
+
         if (callEV > bestEV) {
             bestAction = Action{ ActionType::Call, legalActions.callAmount };
             bestEV = callEV;
@@ -40,23 +43,20 @@ Action MonteCarloAI::getAction(const PlayerObservation& observation, const Legal
     }
 
     if (legalActions.canBet) {
-        int betAmount = calculateBetAmount(equity, observation.pot, legalActions);
-        double foldProbability = estimateFoldProbabillity(observation, betAmount, 0);
-        double betEV = PokerMath::calculateBetExpectedValue(equity, foldProbability, observation.pot, min(betAmount, observation.opponentChips));
-        if (betEV > bestEV) {
-            bestAction = Action{ ActionType::Bet, betAmount };
-            bestEV = betEV;
+        MonteCarloAI::ActionValue value = findBestBet(equity, observation, legalActions);
+
+        if (value.expectedValue > bestEV) {
+            bestAction = value.action;
+            bestEV = value.expectedValue;
         }
     }
 
     if (legalActions.canRaise) {
-        int raiseAmount = calculateRaiseAmount(equity, observation.pot, legalActions);
-        int effectiveRaiseAmount = legalActions.callAmount + min(raiseAmount - legalActions.callAmount, observation.opponentChips);
-        double foldProbability = estimateFoldProbabillity(observation, raiseAmount, legalActions.callAmount);
-        double raiseEV = PokerMath::calculateRaiseExpectedValue(equity, foldProbability, observation.pot, effectiveRaiseAmount, legalActions.callAmount);
-        if (raiseEV > bestEV) {
-            bestAction = Action{ ActionType::Raise, raiseAmount };
-            bestEV = raiseEV;
+        MonteCarloAI::ActionValue value = findBestRaise(equity, observation, legalActions);
+
+        if (value.expectedValue > bestEV) {
+            bestAction =value.action;
+            bestEV = value.expectedValue;
         }
     }
 
@@ -67,48 +67,48 @@ Action MonteCarloAI::getAction(const PlayerObservation& observation, const Legal
 }
 
 
+MonteCarloAI::ActionValue MonteCarloAI::findBestBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions) {
 
-int MonteCarloAI::calculateBetAmount(double equity, int pot, const LegalActions& legalActions) {
+    ActionValue result{};
+    result.expectedValue = -std::numeric_limits<double>::infinity();
 
-    double amount = 0;
+    int searchMax = max(legalActions.minBet, min(legalActions.maxBet, observation.opponentChips));
 
-    if (equity < 0.75)
-        amount = pot * 0.5;
 
-    else if (equity < 0.9)
-        amount = pot * 0.75;
+    for (int amount = legalActions.minBet; amount <= searchMax; amount++) {
+        int effectiveAmount = min(amount, observation.opponentChips);
+        double foldProbability = estimateFoldProbabillity(observation, amount, 0);
+        double expectedValue = PokerMath::calculateBetExpectedValue(equity, foldProbability, observation.pot, effectiveAmount);
 
-    else
-        amount = pot;
+        if (expectedValue > result.expectedValue) {
+            result.action = Action{ ActionType::Bet, amount };
+            result.expectedValue = expectedValue;
+        }
+    }
 
-    amount = max(amount, legalActions.minBet);
-    amount = min(amount, legalActions.maxBet);
-
-    return amount;
+    return result;
 }
 
-int MonteCarloAI::calculateRaiseAmount(double equity, int pot, const LegalActions& legalActions) {
 
-    double raisePercentage = 0;
+MonteCarloAI::ActionValue MonteCarloAI::findBestRaise(double equity, const PlayerObservation& observation, const LegalActions& legalActions) {
+    ActionValue result{};
+    result.expectedValue = -std::numeric_limits<double>::infinity();
 
-    if (equity < 0.8)
-        raisePercentage = 0.5;
+    int searchMax = max(legalActions.minRaise, min(legalActions.maxRaise, legalActions.callAmount + observation.opponentChips));
 
-    else if (equity < 0.9)
-        raisePercentage = 0.75;
+    for (int amount = legalActions.minRaise; amount <= searchMax; amount++) {
+        int effectiveAmount = legalActions.callAmount + min(amount - legalActions.callAmount, observation.opponentChips);
+        double foldProbability = estimateFoldProbabillity(observation, amount, legalActions.callAmount);
+        double expectedValue = PokerMath::calculateRaiseExpectedValue(equity, foldProbability, observation.pot, effectiveAmount, legalActions.callAmount);
 
-    else
-        raisePercentage = 1;
+        if (expectedValue > result.expectedValue) {
+            result.action = Action{ ActionType::Raise, amount };
+            result.expectedValue = expectedValue;
+        }
+    }
 
-    int potAfterCall = pot + legalActions.callAmount;
-    int raiseAmount = legalActions.callAmount + potAfterCall * raisePercentage;
-
-    raiseAmount = max(raiseAmount, legalActions.minRaise);
-    raiseAmount = min(raiseAmount, legalActions.maxRaise);
-
-    return raiseAmount;
+    return result;
 }
-
 
 
 double MonteCarloAI::estimateFoldProbabillity(const PlayerObservation& observation, int amount, int currentCall) {
