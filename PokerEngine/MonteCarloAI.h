@@ -2,6 +2,7 @@
 #include "PokerAI.h"
 #include "EquityCalculator.h"
 #include <cstdint>
+#include "OpponentModeling.h"
 
 class MonteCarloAI : public PokerAI
 {
@@ -15,6 +16,9 @@ private:
 	static const std::uint64_t numberOfSimulations = 1000000;
 	EquityCalculator equityCalculator;
 
+	OpponentModeling opponentModeling;
+	std::size_t lastProccesedActionIndex;
+
 
 	Action decideFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
 	Action decideWithoutFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
@@ -23,6 +27,8 @@ private:
 	ActionValue findBestRaise(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
 
 	double estimateFoldProbabillity(const PlayerObservation& observation, int amount, int currentCall);
+
+	void updateOpponentModeling(const PlayerObservation& observation);
 
 public:
 	MonteCarloAI();

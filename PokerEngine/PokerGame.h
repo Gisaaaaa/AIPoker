@@ -5,6 +5,7 @@
 #include "LegalActions.h"
 #include "PlayerObservation.h"
 #include "HandResult.h"
+#include "ActionRecord.h"
 
 
 class PokerGame
@@ -14,6 +15,7 @@ private:
 	Deck deck;
 	int smallBlind;
 	int bigBlind;
+	std::vector<ActionRecord> actionHistory;
 
 
 	void dealHoleCards();

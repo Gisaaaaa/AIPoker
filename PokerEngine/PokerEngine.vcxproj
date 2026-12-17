@@ -153,6 +153,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Action.h" />
+    <ClInclude Include="ActionRecord.h" />
     <ClInclude Include="ActionType.h" />
     <ClInclude Include="AIType.h" />
     <ClInclude Include="Card.h" />
@@ -171,6 +172,7 @@
     <ClInclude Include="LegalActions.h" />
     <ClInclude Include="MonteCarloAI.h" />
     <ClInclude Include="MonteCarloEquityCalculator.h" />
+    <ClInclude Include="OpponentModeling.h" />
     <ClInclude Include="PCG32.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
@@ -195,6 +197,7 @@
     <ClCompile Include="HandValue.cpp" />
     <ClCompile Include="MonteCarloAI.cpp" />
     <ClCompile Include="MonteCarloEquityCalculator.cpp" />
+    <ClCompile Include="OpponentModeling.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>

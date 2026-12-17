@@ -40,6 +40,9 @@
     <Filter Include="AI\MonteCarloAI\Math">
       <UniqueIdentifier>{1582257b-1637-4d8c-83ab-614ffb763874}</UniqueIdentifier>
     </Filter>
+    <Filter Include="AI\MonteCarloAI\OpponentModeling">
+      <UniqueIdentifier>{dbe1e8d6-2fd2-49d5-883c-fa23adfd1c23}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="framework.h">
@@ -135,6 +138,12 @@
     <ClInclude Include="MonteCarloAI.h">
       <Filter>AI\MonteCarloAI</Filter>
     </ClInclude>
+    <ClInclude Include="ActionRecord.h">
+      <Filter>Game</Filter>
+    </ClInclude>
+    <ClInclude Include="OpponentModeling.h">
+      <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -184,6 +193,9 @@
     </ClCompile>
     <ClCompile Include="MonteCarloAI.cpp">
       <Filter>AI\MonteCarloAI</Filter>
+    </ClCompile>
+    <ClCompile Include="OpponentModeling.cpp">
+      <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

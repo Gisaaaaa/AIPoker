@@ -2,6 +2,8 @@
 #include <array>
 #include "GameStage.h"
 #include "Card.h"
+#include "ActionRecord.h"
+#include <span>;
 
 struct PlayerObservation
 {
@@ -22,4 +24,6 @@ struct PlayerObservation
 	int lastFullRaise;
 	int smallBlind;
 	int bigBlind;
+
+	std::span<const ActionRecord> actionHistory;
 };

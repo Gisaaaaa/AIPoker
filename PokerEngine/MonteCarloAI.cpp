@@ -4,11 +4,13 @@
 #include <limits>
 
 
-MonteCarloAI::MonteCarloAI() : equityCalculator(numberOfSimulations) {
+MonteCarloAI::MonteCarloAI() : equityCalculator(numberOfSimulations), opponentModeling(), lastProccesedActionIndex(0) {
 }
 
 Action MonteCarloAI::getAction(const PlayerObservation& observation, const LegalActions& legalActions)
 {
+    updateOpponentModeling(observation);
+
     EquityResult equityResult = equityCalculator.calculate(observation.holeCards, std::span<const Card>(observation.communityCards.data(), observation.communityCardCount));
     double equity = equityResult.getEquity();
 
@@ -131,7 +133,20 @@ double MonteCarloAI::estimateFoldProbabillity(const PlayerObservation& observati
 
     double opponentPotOdds = PokerMath::calculatePotOdds(newPot, opponentCall);
 
-    double estimatedFoldProbability = 0.1 + 0.8 * opponentPotOdds;
+    double priorProbability = 0.1 + 0.8 * opponentPotOdds;
+
+    double estimatedFoldProbability = opponentModeling.estimateFoldProbability(priorProbability);
 
     return estimatedFoldProbability;
+}
+
+
+void MonteCarloAI::updateOpponentModeling(const PlayerObservation& observation) {
+    for (lastProccesedActionIndex; lastProccesedActionIndex < observation.actionHistory.size(); lastProccesedActionIndex++) {
+
+        const ActionRecord& record = observation.actionHistory[lastProccesedActionIndex];
+
+        if(record.playerIndex != observation.playerIndex)
+            opponentModeling.recordAction(record);
+    }
 }
