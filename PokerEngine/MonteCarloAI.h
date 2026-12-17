@@ -16,7 +16,7 @@ private:
 	int calculateBetAmount(double equity, int pot, const LegalActions& legalActions);
 	int calculateRaiseAmount(double equity, int pot, const LegalActions& legalActions);
 
-	double estimateFoldProbabillity(const PlayerObservation& observation, int amount);
+	double estimateFoldProbabillity(const PlayerObservation& observation, int amount, int currentCall);
 
 public:
 	MonteCarloAI();

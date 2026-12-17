@@ -41,7 +41,7 @@ Action MonteCarloAI::getAction(const PlayerObservation& observation, const Legal
 
     if (legalActions.canBet) {
         int betAmount = calculateBetAmount(equity, observation.pot, legalActions);
-        double foldProbability = estimateFoldProbabillity(observation, betAmount);
+        double foldProbability = estimateFoldProbabillity(observation, betAmount, 0);
         double betEV = PokerMath::calculateBetExpectedValue(equity, foldProbability, observation.pot, min(betAmount, observation.opponentChips));
         if (betEV > bestEV) {
             bestAction = Action{ ActionType::Bet, betAmount };
@@ -52,7 +52,7 @@ Action MonteCarloAI::getAction(const PlayerObservation& observation, const Legal
     if (legalActions.canRaise) {
         int raiseAmount = calculateRaiseAmount(equity, observation.pot, legalActions);
         int effectiveRaiseAmount = legalActions.callAmount + min(raiseAmount - legalActions.callAmount, observation.opponentChips);
-        double foldProbability = estimateFoldProbabillity(observation, raiseAmount);
+        double foldProbability = estimateFoldProbabillity(observation, raiseAmount, legalActions.callAmount);
         double raiseEV = PokerMath::calculateRaiseExpectedValue(equity, foldProbability, observation.pot, effectiveRaiseAmount, legalActions.callAmount);
         if (raiseEV > bestEV) {
             bestAction = Action{ ActionType::Raise, raiseAmount };
@@ -111,6 +111,27 @@ int MonteCarloAI::calculateRaiseAmount(double equity, int pot, const LegalAction
 
 
 
-double MonteCarloAI::estimateFoldProbabillity(const PlayerObservation& observation, int amount) {
-    return 0.3;
+double MonteCarloAI::estimateFoldProbabillity(const PlayerObservation& observation, int amount, int currentCall) {
+
+    if (observation.opponentChips == 0)
+        return 0.0;
+
+    int newBet = observation.currentBet + amount;
+
+    int opponentCall = newBet - observation.opponentCurrentBet;
+    opponentCall = max(0, opponentCall);
+    opponentCall = min(opponentCall, observation.opponentChips);
+
+    if (opponentCall == 0)
+        return 0.0;
+
+    int effectiveAmount = currentCall + opponentCall;
+
+    int newPot = observation.pot + effectiveAmount;
+
+    double opponentPotOdds = PokerMath::calculatePotOdds(newPot, opponentCall);
+
+    double estimatedFoldProbability = 0.1 + 0.8 * opponentPotOdds;
+
+    return estimatedFoldProbability;
 }
