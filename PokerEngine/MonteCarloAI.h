@@ -14,8 +14,9 @@ private:
 	Action decideWithoutFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
 
 	int calculateBetAmount(double equity, int pot, const LegalActions& legalActions);
-
 	int calculateRaiseAmount(double equity, int pot, const LegalActions& legalActions);
+
+	double estimateFoldProbabillity(const PlayerObservation& observation, int amount);
 
 public:
 	MonteCarloAI();

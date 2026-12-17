@@ -24,18 +24,25 @@ double PokerMath::calculateCallExpectedValue(double equity, int pot, int callAmo
 
 int PokerMath::calculateEffectivePot(int pot, int currentBet, int opponentCurrentBet, int callAmount) {
 
-	if (pot < 0 || currentBet < 0 || opponentCurrentBet < 0 || callAmount < 0)
-		throw std::invalid_argument("Invalid betting parameters");
-
-	if (static_cast<long long>(currentBet) + opponentCurrentBet > pot)
-		throw std::invalid_argument("Invalid pot");
-
 	int toCall = (std::max)(0, opponentCurrentBet - currentBet);
-
-	if (callAmount > toCall)
-		throw std::invalid_argument("Invalid call amount");
-
 	int uncalledBet = toCall - callAmount;
-
 	return pot - uncalledBet;
 }
+
+double PokerMath::calculateBetExpectedValue(double equity, double foldProbability, int pot, int betAmount) {
+
+	double callEV = calculateCallExpectedValue(equity, pot + betAmount, betAmount);
+	return (foldProbability * pot) + (1 - foldProbability) * callEV;
+}
+
+double PokerMath::calculateRaiseExpectedValue(double equity, double foldProbability, int pot, int raiseAmount, int callAmount) {
+
+	double finalPot = pot + 2 * raiseAmount - callAmount;
+	double callEV = equity * finalPot - raiseAmount;
+	return (foldProbability * pot) + (1 - foldProbability) * callEV;
+}
+
+double PokerMath::calculateCheckExpectedValue(double equity, int pot) {
+	return equity * pot;
+}
+
