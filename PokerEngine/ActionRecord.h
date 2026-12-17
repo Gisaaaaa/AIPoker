@@ -8,5 +8,6 @@ struct ActionRecord {
 	int playerIndex;
 	GameStage stage;
 	int potBeforeAction;
+	int effectivePotBeforeAction;
 	int callAmount;
 };

@@ -2,6 +2,7 @@
 #include "PokerGame.h"
 #include <stdexcept>
 #include "HandEvaluator.h"
+#include "PokerMath.h"
 
 
 PokerGame::PokerGame(int startingChips, int smallBlind, int bigBlind)
@@ -178,15 +179,18 @@ void PokerGame::applyAction(const Action& action) {
 		throw std::invalid_argument("Illegal action");
 	}
 
+	Player& player = state.players[state.currentPlayerIndex];
+
 	ActionRecord record;
 	record.stage = state.stage;
 	record.potBeforeAction = state.getPot();
 	record.playerIndex = state.currentPlayerIndex;
 	record.action = action;
 	record.callAmount = state.getAmountToCall(state.currentPlayerIndex);
+	record.effectivePotBeforeAction = PokerMath::calculateEffectivePot(record.potBeforeAction, player.getCurrentBet(), state.players[1 - state.currentPlayerIndex].getCurrentBet(), record.callAmount);
+
 	actionHistory.push_back(record);
 
-	Player& player = state.players[state.currentPlayerIndex];
 
 	switch (action.type) {
 
