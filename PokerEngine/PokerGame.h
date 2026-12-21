@@ -16,6 +16,8 @@ private:
 	int smallBlind;
 	int bigBlind;
 	std::vector<ActionRecord> actionHistory;
+	std::uint64_t handNumber;
+
 
 
 	void dealHoleCards();

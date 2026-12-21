@@ -3,6 +3,7 @@
 #include "EquityCalculator.h"
 #include <cstdint>
 #include "OpponentModeling.h"
+#include "OpponentHandRange.h"
 
 class MonteCarloAI : public PokerAI
 {
@@ -19,6 +20,9 @@ private:
 	OpponentModeling opponentModeling;
 	std::size_t lastProccesedActionIndex;
 
+	OpponentHandRange opponentHandRange;
+	std::uint64_t lastHandNumber;
+
 
 	Action decideFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
 	Action decideWithoutFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
@@ -29,10 +33,13 @@ private:
 	double estimateFoldProbabillity(const PlayerObservation& observation, int amount, int currentCall);
 
 	void updateOpponentModeling(const PlayerObservation& observation);
+	void updateOpponentHandRange(const PlayerObservation& observation);
 
 public:
 	MonteCarloAI();
 
 	Action getAction(const PlayerObservation& observation, const LegalActions& legalActions) override;
+
+	void reset();
 };
 

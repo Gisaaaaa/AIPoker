@@ -26,4 +26,5 @@ struct PlayerObservation
 	int bigBlind;
 
 	std::span<const ActionRecord> actionHistory;
+	std::uint64_t handNumber;
 };

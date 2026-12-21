@@ -1,6 +1,8 @@
 #pragma once
 #include "Action.h"
 #include "GameStage.h"
+#include "LegalActions.h"
+#include <cstdint>
 
 
 struct ActionRecord {
@@ -10,4 +12,6 @@ struct ActionRecord {
 	int potBeforeAction;
 	int effectivePotBeforeAction;
 	int callAmount;
+	std::uint64_t handNumber;
+	LegalActions legalActions;
 };

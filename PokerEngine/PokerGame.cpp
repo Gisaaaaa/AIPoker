@@ -6,7 +6,7 @@
 
 
 PokerGame::PokerGame(int startingChips, int smallBlind, int bigBlind)
-	: state(startingChips), deck(), smallBlind(smallBlind), bigBlind(bigBlind), actionHistory{}
+	: state(startingChips), deck(), smallBlind(smallBlind), bigBlind(bigBlind), actionHistory{}, handNumber(0)
 {
 	if (smallBlind <= 0 || bigBlind <= 0) {
 		throw std::invalid_argument("Blind amounts must be positive");
@@ -72,6 +72,7 @@ void PokerGame::startHand() {
 		);
 	}
 
+	handNumber++;
 	lastHandResult = HandResult{};
 
 	if (state.stage == GameStage::HandFinished) {
@@ -188,6 +189,8 @@ void PokerGame::applyAction(const Action& action) {
 	record.action = action;
 	record.callAmount = state.getAmountToCall(state.currentPlayerIndex);
 	record.effectivePotBeforeAction = PokerMath::calculateEffectivePot(record.potBeforeAction, player.getCurrentBet(), state.players[1 - state.currentPlayerIndex].getCurrentBet(), record.callAmount);
+	record.handNumber = handNumber;
+	record.legalActions = getLegalActions();
 
 	actionHistory.push_back(record);
 
@@ -483,6 +486,7 @@ PlayerObservation PokerGame::getPlayerObservation(int playerIndex) const {
 	observation.smallBlind = smallBlind;
 	observation.bigBlind = bigBlind;
 	observation.actionHistory = actionHistory;
+	observation.handNumber = handNumber;
 
 	return observation;
 }

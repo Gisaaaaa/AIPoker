@@ -153,6 +153,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Action.h" />
+    <ClInclude Include="ActionLikelihoodEstimator.h" />
     <ClInclude Include="ActionRecord.h" />
     <ClInclude Include="ActionType.h" />
     <ClInclude Include="AIType.h" />
@@ -168,10 +169,12 @@
     <ClInclude Include="HandEvaluator.h" />
     <ClInclude Include="HandRank.h" />
     <ClInclude Include="HandResult.h" />
+    <ClInclude Include="HandStrengthEstimator.h" />
     <ClInclude Include="HandValue.h" />
     <ClInclude Include="LegalActions.h" />
     <ClInclude Include="MonteCarloAI.h" />
     <ClInclude Include="MonteCarloEquityCalculator.h" />
+    <ClInclude Include="OpponentHandRange.h" />
     <ClInclude Include="OpponentModeling.h" />
     <ClInclude Include="PCG32.h" />
     <ClInclude Include="pch.h" />
@@ -185,8 +188,10 @@
     <ClInclude Include="Rank.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="Suit.h" />
+    <ClInclude Include="WeightedHand.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="ActionLikelihoodEstimator.cpp" />
     <ClCompile Include="Card.cpp" />
     <ClCompile Include="Deck.cpp" />
     <ClCompile Include="EquityCalculator.cpp" />
@@ -194,9 +199,11 @@
     <ClCompile Include="ExactEquityCalculator.cpp" />
     <ClCompile Include="GameState.cpp" />
     <ClCompile Include="HandEvaluator.cpp" />
+    <ClCompile Include="HandStrengthEstimator.cpp" />
     <ClCompile Include="HandValue.cpp" />
     <ClCompile Include="MonteCarloAI.cpp" />
     <ClCompile Include="MonteCarloEquityCalculator.cpp" />
+    <ClCompile Include="OpponentHandRange.cpp" />
     <ClCompile Include="OpponentModeling.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>

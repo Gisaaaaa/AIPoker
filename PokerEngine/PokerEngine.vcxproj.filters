@@ -144,6 +144,18 @@
     <ClInclude Include="OpponentModeling.h">
       <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
     </ClInclude>
+    <ClInclude Include="OpponentHandRange.h">
+      <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
+    </ClInclude>
+    <ClInclude Include="WeightedHand.h">
+      <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
+    </ClInclude>
+    <ClInclude Include="HandStrengthEstimator.h">
+      <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
+    </ClInclude>
+    <ClInclude Include="ActionLikelihoodEstimator.h">
+      <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -195,6 +207,15 @@
       <Filter>AI\MonteCarloAI</Filter>
     </ClCompile>
     <ClCompile Include="OpponentModeling.cpp">
+      <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
+    </ClCompile>
+    <ClCompile Include="OpponentHandRange.cpp">
+      <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
+    </ClCompile>
+    <ClCompile Include="HandStrengthEstimator.cpp">
+      <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
+    </ClCompile>
+    <ClCompile Include="ActionLikelihoodEstimator.cpp">
       <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
     </ClCompile>
   </ItemGroup>

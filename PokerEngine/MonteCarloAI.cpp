@@ -2,14 +2,16 @@
 #include "MonteCarloAI.h"
 #include "PokerMath.h"
 #include <limits>
+#include <span>
 
 
-MonteCarloAI::MonteCarloAI() : equityCalculator(numberOfSimulations), opponentModeling(), lastProccesedActionIndex(0) {
+MonteCarloAI::MonteCarloAI() : equityCalculator(numberOfSimulations), opponentModeling(), lastProccesedActionIndex(0), opponentHandRange(), lastHandNumber(0) {
 }
 
 Action MonteCarloAI::getAction(const PlayerObservation& observation, const LegalActions& legalActions)
 {
     updateOpponentModeling(observation);
+    updateOpponentHandRange(observation);
 
     EquityResult equityResult = equityCalculator.calculate(observation.holeCards, std::span<const Card>(observation.communityCards.data(), observation.communityCardCount));
     double equity = equityResult.getEquity();
@@ -135,7 +137,7 @@ double MonteCarloAI::estimateFoldProbabillity(const PlayerObservation& observati
 
     double priorProbability = 0.1 + 0.8 * opponentPotOdds;
 
-    double estimatedFoldProbability = opponentModeling.estimateFoldProbability(priorProbability);
+    double estimatedFoldProbability = opponentModeling.estimateFoldProbability(priorProbability, observation.stage, opponentPotOdds);;
 
     return estimatedFoldProbability;
 }
@@ -149,4 +151,25 @@ void MonteCarloAI::updateOpponentModeling(const PlayerObservation& observation) 
         if(record.playerIndex != observation.playerIndex)
             opponentModeling.recordAction(record);
     }
+}
+
+
+void MonteCarloAI::updateOpponentHandRange(const PlayerObservation& observation) {
+
+    if (observation.handNumber != lastHandNumber) {
+        opponentHandRange.reset();
+        lastHandNumber = observation.handNumber;
+    }
+
+    opponentHandRange.removeKnownCards(observation.holeCards);
+    opponentHandRange.removeKnownCards(std::span<const Card>(observation.communityCards.data(), observation.communityCardCount));
+}
+
+
+void MonteCarloAI::reset() {
+    opponentModeling.reset();
+    lastProccesedActionIndex = 0;
+
+    opponentHandRange.reset();
+    lastHandNumber = 0;
 }
