@@ -1,5 +1,8 @@
 #include "pch.h"
 #include "OpponentHandRange.h"
+#include "HandStrengthEstimator.h"
+#include "ActionLikelihoodEstimator.h"
+#include <stdexcept>
 
 OpponentHandRange::OpponentHandRange() {
 

@@ -7,6 +7,7 @@
 #include "ActionRecord.h"
 #include "ActionLikelihoodEstimator.h"
 
+class HandStrengthEstimator;
 
 class OpponentHandRange
 {

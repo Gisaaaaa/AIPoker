@@ -8,8 +8,6 @@
 
 
 
-HandStrengthEstimator::HandStrengthEstimator() {
-}
 
 HandStrengthEstimator::PreflopTable
 

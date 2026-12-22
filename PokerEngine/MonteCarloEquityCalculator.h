@@ -5,7 +5,9 @@
 #include "Card.h"
 #include <span>
 #include "PCG32.h"
-#include "OpponentHandRange.h"
+#include "WeightedHand.h"
+
+class OpponentHandRange;
 
 class MonteCarloEquityCalculator
 {

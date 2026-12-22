@@ -4,6 +4,7 @@
 #include "HandEvaluator.h"
 #include "EquityUtils.h"
 #include "EquityResult.h"
+#include "OpponentHandRange.h"
 
 
 MonteCarloEquityCalculator::MonteCarloEquityCalculator() : rng{} {

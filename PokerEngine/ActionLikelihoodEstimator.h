@@ -4,11 +4,11 @@
 
 class ActionLikelihoodEstimator
 {
-public:
-
-	static double sigmoid(double value);
-
 private:
 
-	static double estimateLikelihood(double strength, const ActionRecord& record);
+    static double sigmoid(double value);
+
+public:
+
+    static double estimateLikelihood(double strength, const ActionRecord& record);
 };

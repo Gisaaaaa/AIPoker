@@ -4,6 +4,6 @@
 
 struct WeightedHand
 {
-	std::array<Card, 2> cards;
-	double weight;
+	std::array<Card, 2> cards{};
+	double weight = 0.0;
 };
