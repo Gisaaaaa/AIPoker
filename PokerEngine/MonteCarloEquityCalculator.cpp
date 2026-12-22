@@ -221,7 +221,7 @@ EquityProfile MonteCarloEquityCalculator::calculateProfile(const std::array<Card
     }
 
 
-    if (validHandCount == 0 || std::isfinite(profile.totalWeight) || profile.totalWeight <= 0.0){
+    if (validHandCount == 0 || !std::isfinite(profile.totalWeight) || profile.totalWeight <= 0.0) {
         throw std::logic_error("Empty opponent range");
     }
 

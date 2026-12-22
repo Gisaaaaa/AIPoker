@@ -151,7 +151,9 @@
     <ClCompile Include="HandEvaluatorTest.cpp" />
     <ClCompile Include="HeadsUpEvaluator.cpp" />
     <ClCompile Include="LegalActionsTest.cpp" />
+    <ClCompile Include="MonteCarloAIMatchTests.cpp" />
     <ClCompile Include="MonteCarloAITests.cpp" />
+    <ClCompile Include="MonteCarloAIV2Tests.cpp" />
     <ClCompile Include="MonteCarloTest.cpp" />
     <ClCompile Include="ParallerPerformanceTest.cpp" />
     <ClCompile Include="PerformanceTest.cpp" />
@@ -166,7 +168,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ExactEquityTests.h" />
+    <ClInclude Include="MonteCarloAIMatchTests.h" />
     <ClInclude Include="MonteCarloAITests.h" />
+    <ClInclude Include="MonteCarloAIV2Tests.h" />
     <ClInclude Include="MonteCarloTest.h" />
     <ClInclude Include="Tests.h" />
   </ItemGroup>

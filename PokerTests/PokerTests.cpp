@@ -141,7 +141,7 @@ int main()
     return 0;
 }*/
 
-#include <iostream>
+/*#include <iostream>
 #include <exception>
 #include "MonteCarloAITests.h"
 
@@ -155,6 +155,48 @@ int main()
     {
         std::cerr
             << "\nTEST FAILED: "
+            << ex.what() << '\n';
+
+        return 1;
+    }
+
+    return 0;
+}*/
+
+/*#include <iostream>
+#include <exception>
+#include "MonteCarloAIV2Tests.h"
+
+int main()
+{
+    try
+    {
+        MonteCarloAIV2Tests::runAll();
+    }
+    catch (const std::exception& ex)
+    {
+        std::cerr << "\nTEST FAILED: "
+            << ex.what() << '\n';
+
+        return 1;
+    }
+
+    return 0;
+}*/
+
+#include <iostream>
+#include <exception>
+#include "MonteCarloAIMatchTests.h"
+
+int main()
+{
+    try
+    {
+        MonteCarloAIMatchTests::runAll();
+    }
+    catch (const std::exception& ex)
+    {
+        std::cerr << "\nTEST FAILED: "
             << ex.what() << '\n';
 
         return 1;
