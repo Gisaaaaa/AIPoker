@@ -28,6 +28,8 @@ void OpponentHandRange::reset() {
 	for (int i = 0; i < 1326; i++) {
 		hands[i].weight = 1.0;
 	}
+
+	cachedCommunityCardCount = -1;
 }
 
 void OpponentHandRange::removeKnownCards(std::span<const Card> cards) {
@@ -53,4 +55,49 @@ double OpponentHandRange::getTotalWeight() const{
 	}
 
 	return sum;
+}
+
+
+void OpponentHandRange::updateWeights(const ActionRecord& record, std::span<const Card> communityCards, HandStrengthEstimator& strengthEstimator) {
+
+	updateStrengthCache(communityCards, strengthEstimator);
+
+	for (int i = 0; i < 1326; i++) {
+		if (hands[i].weight > 0.0) {
+			hands[i].weight *= ActionLikelihoodEstimator::estimateLikelihood(cachedStrengths[i], record);
+		}
+	}
+
+	normalize();
+}
+
+
+void OpponentHandRange::normalize() {
+	double totalWeight = getTotalWeight();
+
+	if (!std::isfinite(totalWeight) || totalWeight <= 0.0)
+		throw std::logic_error("Invalid total weight");
+
+	for (int i = 0; i < 1326; i++) {
+		hands[i].weight /= totalWeight;
+	}
+}
+
+void OpponentHandRange::updateStrengthCache(std::span<const Card> communityCards, HandStrengthEstimator& strengthEstimator)
+{
+	int cardCount = static_cast<int>(communityCards.size());
+
+	if (cachedCommunityCardCount == cardCount)
+		return;
+
+	for (std::size_t i = 0; i < hands.size(); i++) {
+		if (hands[i].weight > 0.0) {
+			cachedStrengths[i] = strengthEstimator.getStrength(
+				hands[i].cards,
+				communityCards
+			);
+		}
+	}
+
+	cachedCommunityCardCount = cardCount;
 }

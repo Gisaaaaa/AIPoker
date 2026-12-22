@@ -3,6 +3,9 @@
 #include <array>
 #include <span>
 #include "WeightedHand.h"
+#include "HandStrengthEstimator.h"
+#include "ActionRecord.h"
+#include "ActionLikelihoodEstimator.h"
 
 
 class OpponentHandRange
@@ -10,6 +13,13 @@ class OpponentHandRange
 private:
 
 	std::array<WeightedHand, 1326> hands;
+
+	std::array<double, 1326> cachedStrengths{};
+	int cachedCommunityCardCount = -1;
+
+	void updateStrengthCache(std::span<const Card> communityCards, HandStrengthEstimator& strengthEstimator);
+
+	void normalize();
 
 public:
 	OpponentHandRange();
@@ -19,4 +29,6 @@ public:
 
 	const std::array<WeightedHand, 1326>& getHands() const;
 	double getTotalWeight() const;
+
+	void updateWeights(const ActionRecord& record, std::span<const Card> communityCards, HandStrengthEstimator& strengthEstimator);
 };

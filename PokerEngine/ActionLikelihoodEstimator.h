@@ -10,5 +10,5 @@ public:
 
 private:
 
-	double estimateLikelihood(double strength, const ActionRecord& record);
+	static double estimateLikelihood(double strength, const ActionRecord& record);
 };

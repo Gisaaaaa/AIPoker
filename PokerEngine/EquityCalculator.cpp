@@ -15,3 +15,19 @@ EquityResult EquityCalculator::calculate(const std::array<Card, 2>& holeCards, s
 
 	return ExactEquityCalculator::calculate(holeCards, communityCards);
 }
+
+WeightedEquityResult EquityCalculator::calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, const OpponentHandRange& opponentRange) {
+
+	if (communityCards.empty()) {
+		EquityResult result = monteCarloCalculator.calculate(holeCards, communityCards, numberOfSimulations, opponentRange);
+
+		return WeightedEquityResult{
+		static_cast<double>(result.wins),
+		static_cast<double>(result.losses),
+		static_cast<double>(result.ties)
+		};
+	}
+	
+
+	return ExactEquityCalculator::calculate(holeCards, communityCards, opponentRange);
+}

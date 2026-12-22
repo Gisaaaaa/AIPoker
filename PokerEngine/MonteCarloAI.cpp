@@ -5,7 +5,7 @@
 #include <span>
 
 
-MonteCarloAI::MonteCarloAI() : equityCalculator(numberOfSimulations), opponentModeling(), lastProccesedActionIndex(0), opponentHandRange(), lastHandNumber(0) {
+MonteCarloAI::MonteCarloAI() : equityCalculator(numberOfSimulations), opponentModeling(), lastProccesedActionIndex(0), opponentHandRange(), lastHandNumber(0), lastRangeProcessedActionIndex(0) {
 }
 
 Action MonteCarloAI::getAction(const PlayerObservation& observation, const LegalActions& legalActions)
@@ -13,7 +13,8 @@ Action MonteCarloAI::getAction(const PlayerObservation& observation, const Legal
     updateOpponentModeling(observation);
     updateOpponentHandRange(observation);
 
-    EquityResult equityResult = equityCalculator.calculate(observation.holeCards, std::span<const Card>(observation.communityCards.data(), observation.communityCardCount));
+    WeightedEquityResult equityResult = equityCalculator.calculate(observation.holeCards, std::span<const Card>(observation.communityCards.data(), observation.communityCardCount), opponentHandRange);
+
     double equity = equityResult.getEquity();
 
     Action bestAction = Action{};
@@ -144,7 +145,7 @@ double MonteCarloAI::estimateFoldProbabillity(const PlayerObservation& observati
 
 
 void MonteCarloAI::updateOpponentModeling(const PlayerObservation& observation) {
-    for (lastProccesedActionIndex; lastProccesedActionIndex < observation.actionHistory.size(); lastProccesedActionIndex++) {
+    for (lastRangeProcessedActionIndex; lastProccesedActionIndex < observation.actionHistory.size(); lastProccesedActionIndex++) {
 
         const ActionRecord& record = observation.actionHistory[lastProccesedActionIndex];
 
@@ -163,6 +164,42 @@ void MonteCarloAI::updateOpponentHandRange(const PlayerObservation& observation)
 
     opponentHandRange.removeKnownCards(observation.holeCards);
     opponentHandRange.removeKnownCards(std::span<const Card>(observation.communityCards.data(), observation.communityCardCount));
+
+    for (lastRangeProcessedActionIndex; lastRangeProcessedActionIndex < observation.actionHistory.size(); lastRangeProcessedActionIndex++) {
+        const ActionRecord& record = observation.actionHistory[lastRangeProcessedActionIndex];
+
+        if (record.handNumber != observation.handNumber)
+            continue;
+
+        if (record.playerIndex == observation.playerIndex)
+            continue;
+
+        int cardCount;
+        switch (record.stage)
+        {
+        case GameStage::Preflop:
+            cardCount = 0;
+            break;
+        case GameStage::Flop:
+            cardCount = 3;
+            break;
+        case GameStage::Turn:
+            cardCount = 4;
+            break;
+        case GameStage::River:
+            cardCount = 5;
+            break;
+        default:
+            throw std::logic_error("Invalid stage");
+        }
+
+        if (cardCount > observation.communityCardCount)
+            throw std::logic_error("Invalid community card count");
+
+        std::span<const Card> communityCards(observation.communityCards.data(), cardCount);
+        opponentHandRange.updateWeights(record, communityCards, handStrengthEstimator);
+
+    }
 }
 
 

@@ -188,6 +188,7 @@
     <ClInclude Include="Rank.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="Suit.h" />
+    <ClInclude Include="WeightedEquityResult.h" />
     <ClInclude Include="WeightedHand.h" />
   </ItemGroup>
   <ItemGroup>

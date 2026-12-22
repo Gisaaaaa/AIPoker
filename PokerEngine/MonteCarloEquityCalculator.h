@@ -5,6 +5,7 @@
 #include "Card.h"
 #include <span>
 #include "PCG32.h"
+#include "OpponentHandRange.h"
 
 class MonteCarloEquityCalculator
 {
@@ -17,5 +18,7 @@ public:
 	MonteCarloEquityCalculator();
 
 	EquityResult calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, std::uint64_t simulationsNumber);
+
+	EquityResult calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, std::uint64_t simulationsNumber, const OpponentHandRange& opponentRange);
 };
 

@@ -156,6 +156,9 @@
     <ClInclude Include="ActionLikelihoodEstimator.h">
       <Filter>AI\MonteCarloAI\OpponentModeling</Filter>
     </ClInclude>
+    <ClInclude Include="WeightedEquityResult.h">
+      <Filter>AI\MonteCarloAI\Equity</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">

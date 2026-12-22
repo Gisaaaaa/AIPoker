@@ -53,6 +53,110 @@ EquityResult MonteCarloEquityCalculator::calculate(const std::array<Card, 2>& ho
 
 
 
+EquityResult MonteCarloEquityCalculator::calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, std::uint64_t simulationsNumber, const OpponentHandRange& opponentRange)
+{
+    if (simulationsNumber == 0)
+        throw std::invalid_argument("Invalid number of simulations");
+
+    std::array<Card, 52> unknownCards;
+
+    int unknownCardCount = EquityUtils::buildUnknownCards(holeCards, communityCards, unknownCards);
+
+    std::uint64_t knownCardMask = 0;
+
+    for (const Card& card : holeCards)
+        knownCardMask |= 1ULL << EquityUtils::cardToNumber(card);
+
+    for (const Card& card : communityCards)
+        knownCardMask |= 1ULL << EquityUtils::cardToNumber(card);
+
+
+	const std::array<WeightedHand, 1326>& hands = opponentRange.getHands();
+
+    std::array<double, 1326> weights{};
+	std::array<std::uint64_t, 1326> opponentMasks{};
+    double totalWeight = 0.0;
+
+    for (std::size_t i = 0; i < hands.size(); i++) {
+
+        if (hands[i].weight < 0.0)
+            throw std::invalid_argument("Invalid hand weight");
+
+        if (hands[i].weight == 0.0)
+            continue;
+
+        std::uint64_t handMask = (1ULL << EquityUtils::cardToNumber(hands[i].cards[0])) | (1ULL << EquityUtils::cardToNumber(hands[i].cards[1]));
+
+        if ((handMask & knownCardMask) != 0)
+            continue;
+
+        weights[i] = hands[i].weight;
+        totalWeight += weights[i];
+		opponentMasks[i] = handMask;
+    }
+
+    if (!std::isfinite(totalWeight) || totalWeight <= 0.0)
+        throw std::logic_error("Invalid total range weight");
+
+    std::discrete_distribution<int> distribution(
+        weights.begin(),
+        weights.end()
+    );
+
+
+    EquityResult result{};
+
+    std::array<Card, 5> board;
+    std::array<std::uint64_t, 52> unknownMasks{};
+
+    int knownBoardCount = static_cast<int>(communityCards.size());
+
+
+    for (int i = 0; i < knownBoardCount; i++) {
+        board[i] = communityCards[i];
+    }
+
+
+    for (int i = 0; i < unknownCardCount; i++) {
+        unknownMasks[i] = 1ULL << EquityUtils::cardToNumber(unknownCards[i]);
+    }
+
+
+    std::uniform_int_distribution<int> cardDistribution(0, unknownCardCount - 1);
+
+
+    for (std::uint64_t i = 0; i < simulationsNumber; i++) {
+
+        int opponentIndex = distribution(rng);
+
+        const std::array<Card, 2>& opponentCards = hands[opponentIndex].cards;
+
+        std::uint64_t usedCardMask = knownCardMask | opponentMasks[opponentIndex];
+
+
+        for (int j = knownBoardCount; j < 5; j++) {
+
+            int cardIndex;
+
+            do {
+                cardIndex = cardDistribution(rng);
+            } 
+            while ((usedCardMask & unknownMasks[cardIndex]) != 0);
+
+            board[j] = unknownCards[cardIndex];
+
+            usedCardMask |= unknownMasks[cardIndex];
+        }
+
+
+        EquityUtils::evaluateCombination(board, holeCards, opponentCards, result);
+    }
+
+    return result;
+}
+
+
+
 
 void MonteCarloEquityCalculator::partialShuffle(std::array<Card, 52>& cards, int cardCount, int shuffleCount) {
 	for (int i = 0; i < shuffleCount; i++)

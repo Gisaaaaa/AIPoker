@@ -122,3 +122,131 @@ EquityResult ExactEquityCalculator::calculateRiver(const std::array<Card, 2>& ho
 
 	return result;
 }
+
+
+
+
+
+WeightedEquityResult ExactEquityCalculator::calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, const OpponentHandRange& opponentRange)
+{
+    int knownBoardCount = static_cast<int>(communityCards.size());
+
+    if (knownBoardCount != 3 &&  knownBoardCount != 4 && knownBoardCount != 5)
+    {
+        throw std::invalid_argument("Invalid community card count");
+    }
+
+
+    std::array<Card, 52> unknownCards;
+
+    int unknownCardCount = EquityUtils::buildUnknownCards(holeCards, communityCards, unknownCards);
+
+
+
+    std::uint64_t knownCardMask = 0;
+
+    for (const Card& card : holeCards)
+        knownCardMask |= 1ULL << EquityUtils::cardToNumber(card);
+
+    for (const Card& card : communityCards)
+        knownCardMask |= 1ULL << EquityUtils::cardToNumber(card);
+
+
+
+    std::array<std::uint64_t, 52> unknownMasks{};
+
+    for (int i = 0; i < unknownCardCount; i++) {
+        unknownMasks[i] = 1ULL << EquityUtils::cardToNumber(unknownCards[i]);
+    }
+
+
+
+    std::array<Card, 5> board;
+
+    for (int i = 0; i < knownBoardCount; i++) {
+        board[i] = communityCards[i];
+    }
+
+
+    WeightedEquityResult result{};
+
+    const std::array<WeightedHand, 1326>& hands = opponentRange.getHands();
+
+
+
+    for (const WeightedHand& hand : hands) {
+
+        if (hand.weight < 0.0)
+            throw std::invalid_argument("Invalid hand weight");
+
+        if (hand.weight == 0.0)
+            continue;
+
+
+        std::uint64_t opponentMask = (1ULL << EquityUtils::cardToNumber(hand.cards[0])) | (1ULL << EquityUtils::cardToNumber(hand.cards[1]));
+
+        if ((opponentMask & knownCardMask) != 0)
+            continue;
+
+
+        EquityResult handResult{};
+
+
+        switch (knownBoardCount)
+        {
+        case 3:
+
+            for (int i = 0; i < unknownCardCount - 1; i++) {
+
+                if ((opponentMask & unknownMasks[i]) != 0)
+                    continue;
+
+                board[3] = unknownCards[i];
+
+                for (int j = i + 1; j < unknownCardCount; j++) {
+
+                    if ((opponentMask & unknownMasks[j]) != 0)
+                        continue;
+
+                    board[4] = unknownCards[j];
+
+                    EquityUtils::evaluateCombination(board, holeCards, hand.cards, handResult);
+                }
+            }
+
+            break;
+
+        case 4:
+
+            for (int i = 0; i < unknownCardCount; i++) {
+
+                if ((opponentMask & unknownMasks[i]) != 0)
+                    continue;
+
+                board[4] = unknownCards[i];
+
+                EquityUtils::evaluateCombination(board, holeCards, hand.cards, handResult);
+            }
+
+            break;
+
+        case 5:
+
+            EquityUtils::evaluateCombination(board, holeCards, hand.cards, handResult);
+            break;
+        }
+
+
+        result.weightedWins += handResult.wins * hand.weight;
+        result.weightedLosses += handResult.losses * hand.weight;
+        result.weightedTies += handResult.ties * hand.weight;
+    }
+
+
+    double totalWeight = result.getTotalWeight();
+
+    if (totalWeight <= 0.0)
+        throw std::logic_error("Invalid total equity weight");
+
+    return result;
+}

@@ -3,6 +3,8 @@
 #include <array>
 #include "Card.h"
 #include <span>
+#include "WeightedEquityResult.h"
+#include "OpponentHandRange.h"
 
 class ExactEquityCalculator
 {
@@ -15,5 +17,7 @@ private:
 	
 public:
 	static EquityResult calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards);
+
+	static WeightedEquityResult calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, const OpponentHandRange& opponentRange);
 };
 

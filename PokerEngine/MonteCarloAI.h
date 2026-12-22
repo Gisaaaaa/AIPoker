@@ -23,6 +23,9 @@ private:
 	OpponentHandRange opponentHandRange;
 	std::uint64_t lastHandNumber;
 
+	HandStrengthEstimator handStrengthEstimator;
+	std::size_t lastRangeProcessedActionIndex = 0;
+
 
 	Action decideFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
 	Action decideWithoutFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
