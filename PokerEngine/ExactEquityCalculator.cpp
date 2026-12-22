@@ -127,7 +127,7 @@ EquityResult ExactEquityCalculator::calculateRiver(const std::array<Card, 2>& ho
 
 
 
-WeightedEquityResult ExactEquityCalculator::calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, const OpponentHandRange& opponentRange, EquityProfile* profile = nullptr)
+WeightedEquityResult ExactEquityCalculator::calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, const OpponentHandRange& opponentRange, EquityProfile* profile)
 {
 	if (profile != nullptr)
 		*profile = EquityProfile{};
