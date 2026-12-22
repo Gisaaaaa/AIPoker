@@ -104,3 +104,10 @@ void OpponentHandRange::updateStrengthCache(std::span<const Card> communityCards
 
 	cachedCommunityCardCount = cardCount;
 }
+
+
+
+const std::array<double, 1326>& OpponentHandRange::getStrengths(std::span<const Card> communityCards, HandStrengthEstimator& strengthEstimator) {
+	updateStrengthCache(communityCards, strengthEstimator);
+	return cachedStrengths;
+}

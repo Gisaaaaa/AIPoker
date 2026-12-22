@@ -32,4 +32,6 @@ public:
 	double getTotalWeight() const;
 
 	void updateWeights(const ActionRecord& record, std::span<const Card> communityCards, HandStrengthEstimator& strengthEstimator);
+
+	const std::array<double, 1326>& getStrengths(std::span<const Card> communityCards, HandStrengthEstimator& strengthEstimator);
 };

@@ -160,6 +160,7 @@
     <ClInclude Include="Card.h" />
     <ClInclude Include="Deck.h" />
     <ClInclude Include="EquityCalculator.h" />
+    <ClInclude Include="EquityProfile.h" />
     <ClInclude Include="EquityResult.h" />
     <ClInclude Include="EquityUtils.h" />
     <ClInclude Include="ExactEquityCalculator.h" />

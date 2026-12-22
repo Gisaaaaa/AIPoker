@@ -5,6 +5,7 @@
 #include <array>
 #include <span>
 #include "WeightedEquityResult.h"
+#include "EquityProfile.h"
 
 class EquityCalculator
 {
@@ -18,5 +19,7 @@ public:
 	EquityResult calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards);
 
 	WeightedEquityResult calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, const OpponentHandRange& opponentRang);
+
+	EquityProfile calculateProfile(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, const OpponentHandRange& opponentRange);
 };
 

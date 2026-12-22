@@ -127,8 +127,11 @@ EquityResult ExactEquityCalculator::calculateRiver(const std::array<Card, 2>& ho
 
 
 
-WeightedEquityResult ExactEquityCalculator::calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, const OpponentHandRange& opponentRange)
+WeightedEquityResult ExactEquityCalculator::calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, const OpponentHandRange& opponentRange, EquityProfile* profile = nullptr)
 {
+	if (profile != nullptr)
+		*profile = EquityProfile{};
+
     int knownBoardCount = static_cast<int>(communityCards.size());
 
     if (knownBoardCount != 3 &&  knownBoardCount != 4 && knownBoardCount != 5)
@@ -174,7 +177,9 @@ WeightedEquityResult ExactEquityCalculator::calculate(const std::array<Card, 2>&
 
 
 
-    for (const WeightedHand& hand : hands) {
+	for (std::size_t handIndex = 0; handIndex < hands.size(); handIndex++) 
+	{
+		const WeightedHand& hand = hands[handIndex];
 
         if (hand.weight < 0.0)
             throw std::invalid_argument("Invalid hand weight");
@@ -240,6 +245,15 @@ WeightedEquityResult ExactEquityCalculator::calculate(const std::array<Card, 2>&
         result.weightedWins += handResult.wins * hand.weight;
         result.weightedLosses += handResult.losses * hand.weight;
         result.weightedTies += handResult.ties * hand.weight;
+
+		if (profile != nullptr) {
+			profile->weights[handIndex] = hand.weight;
+
+			profile->handEquities[handIndex] =
+				handResult.getEquity();
+
+			profile->totalWeight += hand.weight;
+		}
     }
 
 

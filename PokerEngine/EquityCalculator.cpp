@@ -31,3 +31,18 @@ WeightedEquityResult EquityCalculator::calculate(const std::array<Card, 2>& hole
 
 	return ExactEquityCalculator::calculate(holeCards, communityCards, opponentRange);
 }
+
+
+
+EquityProfile EquityCalculator::calculateProfile(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, const OpponentHandRange& opponentRange) 
+{
+    if (communityCards.empty()) {
+        return monteCarloCalculator.calculateProfile(holeCards, communityCards, numberOfSimulations, opponentRange);
+    }
+
+    EquityProfile profile{};
+
+    ExactEquityCalculator::calculate(holeCards, communityCards, opponentRange, &profile);
+
+    return profile;
+}

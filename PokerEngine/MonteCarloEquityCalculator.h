@@ -6,6 +6,7 @@
 #include <span>
 #include "PCG32.h"
 #include "WeightedHand.h"
+#include "EquityProfile.h"
 
 class OpponentHandRange;
 
@@ -22,5 +23,7 @@ public:
 	EquityResult calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, std::uint64_t simulationsNumber);
 
 	EquityResult calculate(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, std::uint64_t simulationsNumber, const OpponentHandRange& opponentRange);
+
+	EquityProfile calculateProfile(const std::array<Card, 2>& holeCards, std::span<const Card> communityCards, std::uint64_t simulationsNumber, const OpponentHandRange& opponentRange);
 };
 

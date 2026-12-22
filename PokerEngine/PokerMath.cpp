@@ -32,14 +32,14 @@ int PokerMath::calculateEffectivePot(int pot, int currentBet, int opponentCurren
 double PokerMath::calculateBetExpectedValue(double equity, double foldProbability, int pot, int betAmount) {
 
 	double callEV = calculateCallExpectedValue(equity, pot + betAmount, betAmount);
-	return (foldProbability * pot) + (1 - foldProbability) * callEV;
+	return (foldProbability * pot) + (1.0 - foldProbability) * callEV;
 }
 
 double PokerMath::calculateRaiseExpectedValue(double equity, double foldProbability, int pot, int raiseAmount, int callAmount) {
 
-	double finalPot = pot + 2 * raiseAmount - callAmount;
+	double finalPot =pot + 2.0 * raiseAmount - callAmount;
 	double callEV = equity * finalPot - raiseAmount;
-	return (foldProbability * pot) + (1 - foldProbability) * callEV;
+	return (foldProbability * pot) + (1.0 - foldProbability) * callEV;
 }
 
 double PokerMath::calculateCheckExpectedValue(double equity, int pot) {

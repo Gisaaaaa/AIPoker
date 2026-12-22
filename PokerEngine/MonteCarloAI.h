@@ -4,6 +4,8 @@
 #include <cstdint>
 #include "OpponentModeling.h"
 #include "OpponentHandRange.h"
+#include "EquityProfile.h"
+#include <array>
 
 class MonteCarloAI : public PokerAI
 {
@@ -30,13 +32,15 @@ private:
 	Action decideFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
 	Action decideWithoutFacingBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
 
-	ActionValue findBestBet(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
-	ActionValue findBestRaise(double equity, const PlayerObservation& observation, const LegalActions& legalActions);
+	ActionValue findBestBet(double equity, const EquityProfile& profile, const std::array<double, 1326>& foldFactors, const PlayerObservation& observation, const LegalActions& legalActions);
+	ActionValue findBestRaise(double equity, const EquityProfile& profile, const std::array<double, 1326>& foldFactors, const PlayerObservation& observation, const LegalActions& legalActions);
 
-	double estimateFoldProbabillity(const PlayerObservation& observation, int amount, int currentCall);
+	double calculateAggressiveExpectedValue(double equity, const EquityProfile& profile, const std::array<double, 1326>& foldFactors, const PlayerObservation& observation, int amount, int currentCall);
 
 	void updateOpponentModeling(const PlayerObservation& observation);
 	void updateOpponentHandRange(const PlayerObservation& observation);
+
+	static constexpr double foldStrengthScale = 0.08;
 
 public:
 	MonteCarloAI();
