@@ -77,8 +77,7 @@ Action MonteCarloAI::getAction(const PlayerObservation& observation, const Legal
         {
             if (profile.weights[i] > 0.0) {
 
-                foldFactors[i] = std::exp(strengths[i] / foldStrengthScale
-                );
+                foldFactors[i] = std::exp(strengths[i] / foldStrengthScale);
             }
         }
 
@@ -125,6 +124,9 @@ MonteCarloAI::ActionValue MonteCarloAI::findBestBet(double equity, const EquityP
     {
         double expectedValue = calculateAggressiveExpectedValue(equity, profile, foldFactors, observation, amount, 0);
 
+        int effectiveBet = (std::min)(amount, observation.opponentChips);
+        expectedValue -= aggressionPenalty * effectiveBet;
+
         if (expectedValue > result.expectedValue) {
 
             result.action = Action{ActionType::Bet, amount};
@@ -147,6 +149,9 @@ MonteCarloAI::ActionValue MonteCarloAI::findBestRaise(double equity, const Equit
     for (int amount = legalActions.minRaise; amount <= searchMax; amount++)
     {
         double expectedValue = calculateAggressiveExpectedValue(equity, profile, foldFactors, observation, amount, legalActions.callAmount);
+
+        int effectiveRaise = (std::min)(amount - legalActions.callAmount, observation.opponentChips);
+        expectedValue -= aggressionPenalty * effectiveRaise;
 
         if (expectedValue > result.expectedValue) {
 

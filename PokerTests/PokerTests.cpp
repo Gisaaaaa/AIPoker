@@ -163,7 +163,7 @@ int main()
     return 0;
 }*/
 
-/*#include <iostream>
+#include <iostream>
 #include <exception>
 #include "MonteCarloAIV2Tests.h"
 
@@ -182,9 +182,9 @@ int main()
     }
 
     return 0;
-}*/
+}
 
-#include <iostream>
+/*#include <iostream>
 #include <exception>
 #include "MonteCarloAIMatchTests.h"
 
@@ -203,4 +203,4 @@ int main()
     }
 
     return 0;
-}
+}*/

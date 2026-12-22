@@ -42,6 +42,8 @@ private:
 
 	static constexpr double foldStrengthScale = 0.08;
 
+	static constexpr double aggressionPenalty = 0.10;
+
 public:
 	MonteCarloAI();
 

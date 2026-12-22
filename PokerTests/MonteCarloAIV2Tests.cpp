@@ -861,7 +861,11 @@ namespace
                     }
 
 
-                    consider(type, amount, ev);
+                    constexpr double aggressionPenalty = 0.10;
+
+                    double adjustedEV = ev - aggressionPenalty * oppCall;
+
+                    consider(type, amount, adjustedEV);
                 }
             };
 
